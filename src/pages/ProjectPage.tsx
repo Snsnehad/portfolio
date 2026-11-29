@@ -67,7 +67,7 @@ function ProjectScene({ id }: { id: keyof typeof projectById }) {
 
         <div className="proj-grid">
           <section className="proj-section" aria-labelledby="built-h">
-            <h2 id="built-h" className="p-sect">WHAT SHE BUILT</h2>
+            <h2 id="built-h" className="p-sect">WHAT I BUILT</h2>
             <ul className="p-bullets p-bullets--lg">{p.built.map((b) => <li key={b}>{b}</li>)}</ul>
           </section>
           <section className="proj-section" aria-labelledby="stack-h">

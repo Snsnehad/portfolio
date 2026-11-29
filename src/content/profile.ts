@@ -2,14 +2,15 @@ import type { Profile } from './types';
 
 export const profile: Profile = {
   name: 'Sneha Dwivedi',
-  headline: 'Backend Engineer — AI & Backend Systems',
+  headline: 'Backend Engineer — APIs & AI Search',
   // Confirmed by Sneha 2026-11-29: open to freelance work alongside her role.
   availability: 'Available for freelance backend & AI projects',
   location: 'Noida, India',
   summary: [
-    'Backend-focused Software Developer with experience building scalable APIs, production applications, and AI-powered backend systems using Python, FastAPI, Node.js, and TypeScript.',
-    'Experienced in PostgreSQL, MongoDB, vector databases, semantic search, embeddings, RAG pipelines, and Model Context Protocol (MCP) integrations.',
-    'Skilled in backend architecture, database optimization, cloud infrastructure, and developing reliable production systems.',
+    // Rewritten from the resume summary to lead with evidence instead of self-claims (recruiter review 2026-11-29).
+    'I build backend systems and AI search. At Yenta I work on semantic and hybrid search over Qdrant, MCP servers for AI-powered venue discovery, and the sync between PostgreSQL and the search index.',
+    'Before that I built REST APIs, JWT and role-based auth, and order, tax and lifecycle workflows for LedgerFace, a production multi-role platform, plus real-time features with Socket.IO and Firebase.',
+    'I work mostly in Python and FastAPI, as well as Node.js and TypeScript, with PostgreSQL, MongoDB and AWS.',
   ],
   // From the resume's links. Phone number intentionally omitted.
   email: 'janhvi9415@gmail.com',

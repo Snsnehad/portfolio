@@ -23,6 +23,8 @@ export interface Role {
   period: string;
   startYear: number;
   bullets: string[];
+  /** Indexes into bullets shown by default on the experience page; the rest sit behind "More". */
+  highlights?: number[];
 }
 
 /** One place a skill was used: a role or a project, with an optional note. */

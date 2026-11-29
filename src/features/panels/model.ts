@@ -53,7 +53,7 @@ function buildModel(id: ItemId): PanelModel {
     return {
       id, kicker: `SKILL · ${RING_LABEL[s.ring]}`, title: s.title, sub: s.sub, say: s.say,
       paragraphs: [s.body],
-      rowsLabel: 'WHERE SHE USED IT',
+      rowsLabel: 'WHERE I USED IT',
       rows: s.usedIn.map((u) => {
         if (u.ref.kind === 'role') {
           const r = roleById[u.ref.id];
@@ -61,7 +61,7 @@ function buildModel(id: ItemId): PanelModel {
         }
         return { title: projectById[u.ref.id].title, meta: 'Project', note: u.note };
       }),
-      chipsLabel: 'NEAREST NEIGHBOURS',
+      chipsLabel: 'NEAREST NEIGHBORS',
       chips: s.neighbours.map((n) => chip(n)),
       projectChips: s.projects.map((p) => chip(p, 'sakura')),
     };
@@ -71,7 +71,7 @@ function buildModel(id: ItemId): PanelModel {
     return {
       id, kicker: `PROJECT · SYSTEM ${['I', 'II', 'III'][p.order - 1]}`, title: p.title, sub: p.sub, say: p.say,
       paragraphs: [p.problem], flow: p.flow,
-      bulletsLabel: 'WHAT SHE BUILT', bullets: p.built,
+      bulletsLabel: 'WHAT I BUILT', bullets: p.built,
       chipsLabel: 'SKILLS IN ORBIT', chips: p.skills.map((s) => chip(s)),
       links: p.links,
     };

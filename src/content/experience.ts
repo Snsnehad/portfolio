@@ -9,6 +9,7 @@ export const roles: Role[] = [
     location: 'Remote',
     period: 'Jul 2026 – Present',
     startYear: 2026,
+    highlights: [1, 3],
     bullets: [
       'Developing AI-powered hospitality and venue discovery systems using Python, FastAPI, PostgreSQL, and vector databases.',
       'Implementing semantic search infrastructure using Qdrant and vector embeddings for venue indexing, retrieval, and discovery.',
@@ -25,6 +26,7 @@ export const roles: Role[] = [
     location: 'Noida, India',
     period: 'Oct 2025 – Jun 2026',
     startYear: 2025,
+    highlights: [0, 1],
     bullets: [
       'Developed backend services and REST APIs using Node.js, FastAPI, TypeScript, MongoDB, and PostgreSQL.',
       'Built multi-role authentication and authorization systems using JWT and role-based access control (RBAC).',
@@ -40,6 +42,7 @@ export const roles: Role[] = [
     location: 'Remote',
     period: 'Jun 2025 – Oct 2025',
     startYear: 2025,
+    highlights: [1, 2],
     bullets: [
       'Developed reusable React components and frontend modules for scalable application workflows.',
       'Developed a Hotel Management module supporting 500+ users.',
@@ -54,6 +57,7 @@ export const roles: Role[] = [
     location: 'Remote',
     period: 'Aug 2024 – Apr 2025',
     startYear: 2024,
+    highlights: [1, 2],
     bullets: [
       'Developed backend APIs and application features, contributing to improved user engagement.',
       'Optimized database queries, improving application performance by 40%.',

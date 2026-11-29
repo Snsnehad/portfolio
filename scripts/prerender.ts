@@ -35,7 +35,7 @@ function projectHtml(id: string, level: 'h1' | 'h3' = 'h3') {
     <p>${esc(p.problem)}</p>
     <p>Stack: ${esc(p.meta.replace(/ · /g, ', '))}.</p>
     <h4>Architecture</h4><ol>${p.flow.map((f) => `<li><strong>${esc(f.label)}</strong>: ${esc(f.note)}</li>`).join('')}</ol>
-    <h4>What she built</h4>${list(p.built)}
+    <h4>What I built</h4>${list(p.built)}
     ${links ? `<p>${links}</p>` : ''}
   </article>`;
 }

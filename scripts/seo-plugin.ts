@@ -33,7 +33,7 @@ function jsonLd(url: string) {
         '@id': id('person'),
         name: profile.name,
         jobTitle: 'Freelance Backend Developer',
-        description: profile.summary[0],
+        description: routeMetas()[0].description,
         ...(url ? { url, image: `${url}/og.png` } : {}),
         ...(profile.email ? { email: `mailto:${profile.email}` } : {}),
         address: { '@type': 'PostalAddress', addressLocality: 'Noida', addressRegion: 'Uttar Pradesh', addressCountry: 'IN' },

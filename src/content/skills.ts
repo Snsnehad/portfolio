@@ -5,7 +5,7 @@ export const skills: Skill[] = [
   // ── Retrieval core ──────────────────────────────────────────────
   {
     id: 'qdrant', ring: 'core', label: 'Qdrant', title: 'Qdrant', sub: 'Vector database',
-    say: 'Qdrant selected. Its nearest neighbours are lit in the orbit.',
+    say: 'Qdrant selected. Its nearest neighbors are lit in the orbit.',
     body: 'Semantic search infrastructure on Qdrant and vector embeddings for venue indexing, retrieval and discovery, plus the sync workflows that keep PostgreSQL, Qdrant and dashboard applications in step.',
     usedIn: [{ ref: { kind: 'role', id: 'yenta' }, note: 'Venue indexing, retrieval and discovery; PostgreSQL ↔ Qdrant sync.' }],
     neighbours: ['hybrid', 'postgres', 'mcp'], projects: [],
@@ -13,7 +13,7 @@ export const skills: Skill[] = [
   },
   {
     id: 'hybrid', ring: 'core', label: 'Hybrid search', title: 'Embeddings & Hybrid Search', sub: 'Dense · BM25 · hybrid',
-    say: 'Hybrid search selected. Three nearest neighbours lit, one project connected.',
+    say: 'Hybrid search selected. Three nearest neighbors lit, one project connected.',
     body: 'Evaluates dense and hybrid search strategies, BM25 alongside embedding models, to improve search relevance, and builds the embedding workflows that feed retrieval.',
     usedIn: [
       { ref: { kind: 'role', id: 'yenta' }, note: 'Dense vs. hybrid (BM25 + embeddings) evaluation for venue discovery.' },
@@ -42,7 +42,7 @@ export const skills: Skill[] = [
   {
     id: 'fastapi', ring: 'service', label: 'Python · FastAPI', title: 'Python · FastAPI', sub: 'Primary backend stack',
     say: 'FastAPI selected. It runs through almost everything here.',
-    body: 'Her main backend stack today: AI venue discovery services at Yenta, backend services and REST APIs at Siara Technology, the MediSuperBot backend and backend work on LedgerFace.',
+    body: 'My main backend stack today: AI venue discovery services at Yenta, backend services and REST APIs at Siara Technology, the MediSuperBot backend and backend work on LedgerFace.',
     usedIn: [
       { ref: { kind: 'role', id: 'yenta' } }, { ref: { kind: 'role', id: 'siara' } },
       { ref: { kind: 'project', id: 'medisuperbot' } }, { ref: { kind: 'project', id: 'ledgerface' } },
@@ -83,7 +83,7 @@ export const skills: Skill[] = [
   {
     id: 'socket', ring: 'service', label: 'Socket.IO', title: 'Socket.IO', sub: 'Real-time',
     say: 'Socket.IO selected. Real-time work, two places.',
-    body: 'Real-time communication at ZA Charity Feed Foundation alongside Firebase Cloud Messaging notifications, and the event layer of her real-time messaging app.',
+    body: 'Real-time communication at ZA Charity Feed Foundation alongside Firebase Cloud Messaging notifications, and the event layer of my real-time messaging app.',
     usedIn: [
       { ref: { kind: 'role', id: 'za' }, note: 'Socket.IO + Firebase Cloud Messaging for real-time updates and notifications.' },
       { ref: { kind: 'project', id: 'messaging' } },

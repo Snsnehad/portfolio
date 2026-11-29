@@ -62,7 +62,7 @@ export default function SkillsPage() {
       <header className="page-head">
         <div className="kicker">SKILLS · {skills.length} IN ORBIT · {profile.indexOnlySkills.length} IN THE INDEX</div>
         <h1 className="page-title">Skills <i>map</i></h1>
-        <p className="page-lede">Distance from the centre is closeness to Sneha’s current focus. Lines join each skill to its nearest neighbours.</p>
+        <p className="page-lede">Distance from the center is closeness to my current focus. Lines join each skill to its nearest neighbors.</p>
       </header>
 
       <div className="ring-filter" role="group" aria-label="Filter by layer">
