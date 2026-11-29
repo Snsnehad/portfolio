@@ -2,7 +2,7 @@ import type { Profile } from './types';
 
 export const profile: Profile = {
   name: 'Sneha Dwivedi',
-  headline: 'Backend Engineer — APIs & AI Search',
+  headline: 'Backend Engineer · APIs & AI Search',
   // Confirmed by Sneha 2026-11-29: open to freelance work alongside her role.
   availability: 'Available for freelance backend & AI projects',
   location: 'Noida, India',
