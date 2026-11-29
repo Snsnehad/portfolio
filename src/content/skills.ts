@@ -42,9 +42,9 @@ export const skills: Skill[] = [
   {
     id: 'fastapi', ring: 'service', label: 'Python · FastAPI', title: 'Python · FastAPI', sub: 'Primary backend stack',
     say: 'FastAPI selected. It runs through almost everything here.',
-    body: 'My main backend stack today: AI venue discovery services at Yenta, backend services and REST APIs at Siara Technology, the MediSuperBot backend and backend work on LedgerFace.',
+    body: 'My main backend stack today: backend APIs and AI venue discovery services at Yenta, backend services and REST APIs at Siara Technology, the MediSuperBot backend and backend work on LedgerFace.',
     usedIn: [
-      { ref: { kind: 'role', id: 'yenta' } }, { ref: { kind: 'role', id: 'siara' } },
+      { ref: { kind: 'role', id: 'yenta' }, note: 'Backend APIs and the AI search services behind them.' }, { ref: { kind: 'role', id: 'siara' } },
       { ref: { kind: 'project', id: 'medisuperbot' } }, { ref: { kind: 'project', id: 'ledgerface' } },
     ],
     neighbours: ['postgres', 'rag', 'node'], projects: ['medisuperbot', 'ledgerface'],

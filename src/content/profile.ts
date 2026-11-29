@@ -8,7 +8,7 @@ export const profile: Profile = {
   location: 'Noida, India',
   summary: [
     // Rewritten from the resume summary to lead with evidence instead of self-claims (recruiter review 2026-11-29).
-    'I build backend systems and AI search. At Yenta I work on semantic and hybrid search over Qdrant, MCP servers for AI-powered venue discovery, and the sync between PostgreSQL and the search index.',
+    'I build both sides of modern backends: the APIs and the AI. At Yenta I build backend APIs with FastAPI and PostgreSQL, and the AI search behind them: semantic and hybrid search over Qdrant, MCP servers for AI-powered venue discovery, and the sync between PostgreSQL and the search index.',
     'Before that I built REST APIs, JWT and role-based auth, and order, tax and lifecycle workflows for LedgerFace, a production multi-role platform, plus real-time features with Socket.IO and Firebase.',
     'I work mostly in Python and FastAPI, as well as Node.js and TypeScript, with PostgreSQL, MongoDB and AWS.',
   ],

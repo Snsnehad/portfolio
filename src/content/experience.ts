@@ -9,8 +9,11 @@ export const roles: Role[] = [
     location: 'Remote',
     period: 'Jul 2026 – Present',
     startYear: 2026,
-    highlights: [1, 3],
+    // Highlights show both halves of the role: backend APIs and AI search.
+    highlights: [0, 2],
     bullets: [
+      // Added 2026-11-29: Sneha confirmed she builds the platform's backend APIs as well as the AI work.
+      'Building backend APIs and services with Python, FastAPI, and PostgreSQL alongside the AI search systems.',
       'Developing AI-powered hospitality and venue discovery systems using Python, FastAPI, PostgreSQL, and vector databases.',
       'Implementing semantic search infrastructure using Qdrant and vector embeddings for venue indexing, retrieval, and discovery.',
       'Evaluating dense and hybrid search strategies, including BM25 and embedding models, to improve search relevance.',
