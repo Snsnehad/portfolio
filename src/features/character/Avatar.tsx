@@ -1,10 +1,10 @@
 import { useEffect, useId, useRef } from 'react';
 import { useGaze } from './useGaze';
-import './nyra.css';
+import './avatar.css';
 
 /**
- * Nyra, hand-built SVG stand-in (v2). Groups mirror the layers in CHARACTER_BRIEF.md
- * so final illustrated art can replace them one to one. All motion is CSS (nyra.css).
+ * Sneha's avatar: hand-built SVG stand-in (v2). Groups mirror the layers in CHARACTER_BRIEF.md
+ * so final illustrated art can replace them one to one. All motion is CSS (avatar.css).
  *
  * The sphere she holds sits at (200, 395) in the 400×600 viewBox; the home page centres
  * the orbit system on that point.
@@ -22,7 +22,7 @@ const MOTES = [
 function Eye({ uid, irisId, flip }: { uid: string; irisId: string; flip?: boolean }) {
   const clip = `eyeclip-${uid}`;
   return (
-    <g className={`nyra-eye ${flip ? 'nyra-eye--r' : ''}`}>
+    <g className={`avatar-eye ${flip ? 'avatar-eye--r' : ''}`}>
       <defs>
         <clipPath id={clip}>
           <path d="M-17 1 C-12 -10 10 -13 17 -4 C12 9 -8 12 -17 1 Z" />
@@ -31,7 +31,7 @@ function Eye({ uid, irisId, flip }: { uid: string; irisId: string; flip?: boolea
       <path d="M-17 1 C-12 -10 10 -13 17 -4 C12 9 -8 12 -17 1 Z" fill="#F1F2FF" />
       <path d="M-17 1 C-12 -10 10 -13 17 -4 C10 -6 -8 -6 -17 1 Z" fill="#C9C8EE" opacity=".6" />
       <g clipPath={`url(#${clip})`}>
-        <g className="nyra-iris">
+        <g className="avatar-iris">
           <ellipse cx="1" cy="-0.5" rx="8.6" ry="10" fill={`url(#${irisId})`} />
           <ellipse cx="1" cy="-0.5" rx="5.6" ry="6.6" fill="none" stroke="#E2D8FF" strokeOpacity=".45" strokeWidth=".8" />
           <ellipse cx="1" cy="0" rx="3.2" ry="4.2" fill="#120c33" />
@@ -47,7 +47,7 @@ function Eye({ uid, irisId, flip }: { uid: string; irisId: string; flip?: boolea
   );
 }
 
-export function Nyra({ className, crop = 'full', reactKey }: { className?: string; crop?: Crop; reactKey?: string | null }) {
+export function Avatar({ className, crop = 'full', reactKey }: { className?: string; crop?: Crop; reactKey?: string | null }) {
   const ref = useRef<SVGSVGElement>(null);
   useGaze(ref);
 
@@ -68,10 +68,10 @@ export function Nyra({ className, crop = 'full', reactKey }: { className?: strin
   return (
     <svg
       ref={ref}
-      className={`nyra ${className ?? ''}`}
+      className={`avatar ${className ?? ''}`}
       viewBox={VIEWBOX[crop]}
       role="img"
-      aria-label="Nyra, the portfolio's guide: long navy hair fading to electric-blue tips, violet eyes, a high-collared charcoal coat, holding a glowing sphere"
+      aria-label="Sneha's illustrated avatar: long navy hair fading to electric-blue tips, violet eyes, a high-collared charcoal coat, holding a glowing sphere"
     >
       <defs>
         <linearGradient id={u('hair')} x1="0" y1="46" x2="0" y2="600" gradientUnits="userSpaceOnUse">
@@ -119,9 +119,9 @@ export function Nyra({ className, crop = 'full', reactKey }: { className?: strin
         </radialGradient>
       </defs>
 
-      <g className="nyra-float">
+      <g className="avatar-float">
         {/* back hair */}
-        <g className="nyra-hair-back">
+        <g className="avatar-hair-back">
           <path
             d="M202 48 C130 46 92 110 96 200 C98 290 76 390 40 500 L30 548 L56 520 L50 566 L80 528 L84 572 L108 520 C124 480 140 440 146 400 L150 250 L254 250 L258 400 C264 440 280 480 296 520 L320 572 L324 528 L354 566 L348 520 L374 548 L364 500 C328 390 306 290 308 200 C312 110 274 50 202 48 Z"
             fill={hair}
@@ -135,11 +135,11 @@ export function Nyra({ className, crop = 'full', reactKey }: { className?: strin
         <path d="M186 236 C196 256 208 256 218 236 L218 264 C208 274 196 274 186 264 Z" fill="#C9A3B2" opacity=".6" />
 
         {/* coat */}
-        <g className="nyra-body">
+        <g className="avatar-body">
           <path d="M40 600 C50 470 104 380 178 342 L226 342 C300 380 354 470 364 600 Z" fill={`url(#${u('coat')})`} />
           <path d="M120 402 C140 382 160 368 178 360 M284 402 C264 382 244 368 226 360" stroke="#3a4066" strokeWidth="1.2" fill="none" />
           <path d="M150 520 C156 560 158 580 160 600 M254 520 C248 560 246 580 244 600 M202 380 L202 600" stroke="#2c3152" strokeWidth="1.2" fill="none" />
-          <path className="nyra-circuit" d="M108 478 L138 458 L138 426 L160 410 M296 478 L266 460 L266 430 L244 414 M138 458 L116 458 M202 440 L202 600" stroke="#3DD9FF" strokeWidth="1.1" fill="none" />
+          <path className="avatar-circuit" d="M108 478 L138 458 L138 426 L160 410 M296 478 L266 460 L266 430 L244 414 M138 458 L116 458 M202 440 L202 600" stroke="#3DD9FF" strokeWidth="1.1" fill="none" />
           <circle cx="160" cy="410" r="2.2" fill="#3DD9FF" opacity=".8" />
           <circle cx="244" cy="414" r="2.2" fill="#3DD9FF" opacity=".8" />
           <circle cx="116" cy="458" r="2" fill="#3DD9FF" opacity=".6" />
@@ -177,20 +177,20 @@ export function Nyra({ className, crop = 'full', reactKey }: { className?: strin
         <path d="M168 160 C175 155 186 155 193 158 M211 158 C218 155 229 155 236 160" stroke="#2a2350" strokeWidth="1.6" strokeLinecap="round" fill="none" opacity=".55" />
 
         {/* front locks */}
-        <g className="nyra-lock-l">
+        <g className="avatar-lock-l">
           <path d="M156 130 C140 230 132 340 106 470 L96 560 L112 532 L114 590 L128 540 C140 480 148 440 152 400 C160 320 162 240 166 170 Z" fill={hair} />
           <path d="M150 200 C144 280 136 360 118 460" stroke="#4660d0" strokeOpacity=".4" strokeWidth="1" fill="none" />
-          <path className="nyra-tip" d="M106 470 L96 560 L112 532 L114 590 L128 540 C140 480 148 440 152 400 C140 430 124 452 106 470 Z" fill={`url(#${u('tip')})`} />
+          <path className="avatar-tip" d="M106 470 L96 560 L112 532 L114 590 L128 540 C140 480 148 440 152 400 C140 430 124 452 106 470 Z" fill={`url(#${u('tip')})`} />
         </g>
-        <g className="nyra-lock-r">
+        <g className="avatar-lock-r">
           <path d="M248 130 C264 230 272 340 298 470 L308 560 L292 532 L290 590 L276 540 C264 480 256 440 252 400 C244 320 242 240 238 170 Z" fill={hair} />
           <path d="M254 200 C260 280 268 360 286 460" stroke="#4660d0" strokeOpacity=".4" strokeWidth="1" fill="none" />
           <path d="M262 180 C268 260 276 340 294 440" stroke="#3DD9FF" strokeOpacity=".4" strokeWidth="1" fill="none" />
-          <path className="nyra-tip nyra-tip--late" d="M298 470 L308 560 L292 532 L290 590 L276 540 C264 480 256 440 252 400 C264 430 280 452 298 470 Z" fill={`url(#${u('tip')})`} />
+          <path className="avatar-tip avatar-tip--late" d="M298 470 L308 560 L292 532 L290 590 L276 540 C264 480 256 440 252 400 C264 430 280 452 298 470 Z" fill={`url(#${u('tip')})`} />
         </g>
 
         {/* arms holding the sphere */}
-        <g className="nyra-arms">
+        <g className="avatar-arms">
           <path d="M100 520 C120 470 150 440 176 414 L190 428 C168 452 140 486 126 532 Z" fill={`url(#${u('sleeve')})`} stroke="#6B4CFF" strokeOpacity=".35" strokeWidth="1" />
           <path d="M300 520 C280 470 250 440 224 414 L210 428 C232 452 260 486 274 532 Z" fill={`url(#${u('sleeve')})`} stroke="#6B4CFF" strokeOpacity=".35" strokeWidth="1" />
           <path d="M176 414 L190 428 L184 434 L170 420 Z M224 414 L210 428 L216 434 L230 420 Z" fill="#6B4CFF" opacity=".75" />
@@ -200,18 +200,18 @@ export function Nyra({ className, crop = 'full', reactKey }: { className?: strin
 
         {/* light from the sphere */}
         <ellipse cx="200" cy="380" rx="110" ry="90" fill={`url(#${u('under')})`} style={{ mixBlendMode: 'screen' }} />
-        <g className="nyra-orb">
+        <g className="avatar-orb">
           <circle cx="200" cy="395" r="70" fill={`url(#${u('glow')})`} />
           <circle cx="200" cy="395" r="14" fill={`url(#${u('orb')})`} />
           <circle cx="200" cy="395" r="20" fill="none" stroke="#B9F5FF" strokeOpacity=".35" strokeWidth=".8" />
         </g>
 
         {/* ear cuff */}
-        <ellipse className="nyra-hud" cx="260" cy="172" rx="27" ry="7" transform="rotate(-14 260 172)" fill="none" stroke="#3DD9FF" strokeWidth="1.2" strokeDasharray="10 5" opacity=".85" />
+        <ellipse className="avatar-hud" cx="260" cy="172" rx="27" ry="7" transform="rotate(-14 260 172)" fill="none" stroke="#3DD9FF" strokeWidth="1.2" strokeDasharray="10 5" opacity=".85" />
         <circle cx="251" cy="178" r="2.6" fill="#FF6FAE" />
 
         {MOTES.map((m, i) => (
-          <circle key={i} className="nyra-mote" cx={m.x} cy={m.y} r={m.r} fill={i % 3 === 0 ? '#FFC2DC' : '#B9F5FF'} style={{ animationDelay: `${m.d}s` }} />
+          <circle key={i} className="avatar-mote" cx={m.x} cy={m.y} r={m.r} fill={i % 3 === 0 ? '#FFC2DC' : '#B9F5FF'} style={{ animationDelay: `${m.d}s` }} />
         ))}
       </g>
     </svg>

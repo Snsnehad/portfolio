@@ -1,7 +1,7 @@
 import { ArrowRight, Download } from 'lucide-react';
 import { Link } from 'react-router';
 import { profile, roles } from '../content';
-import { Nyra } from '../features/character/Nyra';
+import { Avatar } from '../features/character/Avatar';
 import { useDocumentMeta } from '../hooks/useDocumentMeta';
 import { SceneLayout } from '../layout/SceneLayout';
 
@@ -10,13 +10,13 @@ export default function AboutPage() {
   const now = roles[0];
   const e = profile.education;
   return (
-    <SceneLayout say="Hi, I'm Nyra. I keep Sneha's index. Here's who she is." hideCompanion>
+    <SceneLayout say="Hi, I'm Sneha. Here's a bit about me." hideCompanion>
       <div className="about">
         <div className="about-figure">
-          <Nyra />
+          <Avatar />
         </div>
         <div className="about-text">
-          <div className="kicker">ABOUT · NYRA SPEAKING</div>
+          <div className="kicker">ABOUT · IN MY WORDS</div>
           <h1 className="page-title">{profile.name.split(' ')[0]} <i>{profile.name.split(' ')[1]}</i></h1>
           <p className="page-sub">{profile.headline}</p>
           {profile.summary.map((t) => <p key={t} className="page-lede">{t}</p>)}

@@ -22,7 +22,7 @@ export default function ContactPage() {
   ];
 
   return (
-    <SceneLayout say={copied ? 'Copied. The beacon is yours.' : 'Beacon on. Sneha is taking freelance work.'} reactKey={copied ? 'copied' : 'idle'}>
+    <SceneLayout say={copied ? 'Copied. The beacon is yours.' : "Beacon on. I'm taking freelance work."} reactKey={copied ? 'copied' : 'idle'}>
       <div className="contact">
         <div className="beacon" aria-hidden="true">
           <span /><span /><span />

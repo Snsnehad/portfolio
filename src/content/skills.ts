@@ -130,7 +130,7 @@ export const skills: Skill[] = [
   },
   {
     id: 'react', ring: 'infra', label: 'React', title: 'React', sub: 'React · Tailwind · ShadCN · Zustand',
-    say: 'React selected. The far orbit: she can ship the front end too.',
+    say: 'React selected. The far orbit: I can ship the front end too.',
     body: 'Reusable React components and frontend modules at CV Dragon, including a Hotel Management module supporting 500+ users; React, Tailwind CSS, ShadCN and Zustand integrations at Siara Technology; Zustand state in the messaging app.',
     usedIn: [
       { ref: { kind: 'role', id: 'cvdragon' } }, { ref: { kind: 'role', id: 'siara' } },

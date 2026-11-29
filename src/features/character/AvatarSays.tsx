@@ -4,7 +4,7 @@ import { useUi } from '../../state/ui';
 import { panelModel } from '../panels/model';
 import { useLighting } from '../universe/useLighting';
 
-export function useNyraLine(): string {
+export function useAvatarLine(): string {
   const { selected, query } = useUi();
   const { hits, querying } = useLighting();
   if (querying) {
@@ -12,17 +12,17 @@ export function useNyraLine(): string {
       ? `${hits.length} match${hits.length === 1 ? '' : 'es'} for “${query.trim()}”. They're lit.`
       : `Nothing in the index for “${query.trim()}”.`;
   }
-  return selected ? panelModel(selected).say : "Hi, I'm Nyra. Click a glowing skill, or me.";
+  return selected ? panelModel(selected).say : "Hi, I'm Sneha. Click a glowing skill, or me.";
 }
 
 const SHOW_MS = 6000;
 
 /**
- * Nyra's line. With `fade`, it appears when the line changes (a click, a search, or on arrival)
+ * The avatar's line (Sneha, first person). With `fade`, it appears when the line changes (a click, a search, or on arrival)
  * and fades after a few seconds, so it doesn't sit on screen as a permanent caption.
  */
-export function NyraSays({ className, style, fade = false }: { className?: string; style?: CSSProperties; fade?: boolean }) {
-  const line = useNyraLine();
+export function AvatarSays({ className, style, fade = false }: { className?: string; style?: CSSProperties; fade?: boolean }) {
+  const line = useAvatarLine();
   const reduce = usePrefersReducedMotion();
   const [visible, setVisible] = useState(true);
 
@@ -35,7 +35,7 @@ export function NyraSays({ className, style, fade = false }: { className?: strin
 
   return (
     <div className={`says ${fade ? 'says--fade' : ''} ${fade && !visible ? 'is-hidden' : ''} ${className ?? ''}`} style={style} aria-live="polite">
-      <div className="says-who">NYRA ›</div>
+      <div className="says-who">SNEHA ›</div>
       <div className="says-line">{line}</div>
     </div>
   );

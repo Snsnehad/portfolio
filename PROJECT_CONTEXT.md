@@ -5,7 +5,7 @@
 ## Overview
 
 A one-page, interactive developer portfolio for **Sneha Dwivedi**, Backend Engineer (AI & Backend Systems), Noida.
-Concept, **"Latent Space"**: the site is a vector space. An original anime-style guide character, **Nyra**, sits at the
+Concept, **"Latent Space"**: the site is a vector space. An original anime-style **avatar of Sneha** (renamed from "Nyra" on 2026-11-29; it speaks as Sneha, in first person) sits at the
 centre holding a glowing sphere; Sneha's real skills orbit it on three tilted rings. Clicking a skill opens a panel
 and lights its "nearest neighbours" (related skills and projects), the way a vector search returns results.
 
@@ -20,11 +20,11 @@ and lights its "nearest neighbours" (related skills and projects), the way a vec
 | Rings follow architecture: inner = Retrieval core (Qdrant, Hybrid search, RAG·LLMs, MCP), middle = Service layer (FastAPI, Node·TS, PostgreSQL, MongoDB, Socket.IO, JWT·RBAC), outer = Infrastructure (AWS, Docker·Terraform, Cloudflare, React) | Distance from centre = closeness to her current focus |
 | **Multi-page (changed 2026-11-28)**: `/` universe, `/about`, `/experience`, `/projects/:id`, `/skills`, `/contact`. Supersedes the brief's "one page" rule at Sneha's request | Side panels were too small for the content to impress; each object now leads into its own full page |
 | Home panels are previews with an "Enter" link; Back returns to the universe with the same item open (hash kept) | Keeps the universe as the hub |
-| Nyra rides along in each page header (face crop + her line) | Companion without covering content |
+| the avatar rides along in each page header (face crop + her line) | Companion without covering content |
 | Only skills orbit; sections are fixed "stations" | Moving click targets are hard to use |
 | Redis, Next.js, ShadCN, Insomnia etc. appear only in the full skills index | Resume lists them without usage context |
-| Colour meanings: Void `#05060F`, Deep navy `#0A1030`, Indigo violet `#6B4CFF` = structure, Electric blue `#3DD9FF` = data, Sakura pink `#FF6FAE` = Nyra + current selection only | Coherent art direction, pink stays special |
-| Type: Instrument Serif (names/titles), Hanken Grotesk (body), IBM Plex Mono (labels, Nyra's voice) | Elegant + technical, avoids generic Inter look |
+| Colour meanings: Void `#05060F`, Deep navy `#0A1030`, Indigo violet `#6B4CFF` = structure, Electric blue `#3DD9FF` = data, Sakura pink `#FF6FAE` = the avatar + current selection only | Coherent art direction, pink stays special |
+| Type: Instrument Serif (names/titles), Hanken Grotesk (body), IBM Plex Mono (labels, the avatar's voice) | Elegant + technical, avoids generic Inter look |
 | Panels are outlined projections with corner brackets, not glass cards | Brief: avoid glassmorphism / rounded cards |
 | Orbits are CSS-only (ring rotates, each orb counter-rotates, plane squashed with scaleY(.42) and orbs un-squashed) | No JS animation loop; cheap on average laptops |
 | No Zustand; panel state = `useReducer` + context, synced to URL hash | Only one piece of shared state |
@@ -60,7 +60,7 @@ D:\MyPortfolio
    ├─ content/    types.ts · profile.ts · experience.ts · skills.ts · projects.ts · stations.ts · index.ts
    ├─ features/
    │  ├─ universe/   Universe · OrbitRing · SkillOrb · Station · Starfield
-   │  ├─ character/  Nyra · useGaze · useBlink
+   │  ├─ character/  the avatar · useGaze · useBlink
    │  ├─ panels/     PanelHost · SkillPanel · ProjectPanel · ExperiencePanel · AboutPanel · EducationPanel · ContactPanel
    │  ├─ projects/   ArchitectureFlow
    │  └─ query/      QueryBar · bm25.ts
@@ -120,7 +120,7 @@ All of these are marked in content as `PENDING` (`null` URL or `[needed]`); the 
 - Mobile bottom sheet has `aria-modal` but no focus trap yet (3.8).
 - Shells opened before the Node install may not have `node` on PATH; open a new terminal.
 
-- Nyra v2 is still a hand-drawn SVG stand-in. Real illustrated art (CHARACTER_BRIEF.md) remains the biggest visual upgrade available.
+- the avatar v2 is still a hand-drawn SVG stand-in. Real illustrated art (CHARACTER_BRIEF.md) remains the biggest visual upgrade available.
 - Desktop home: orbiting skills occasionally overlap each other for a moment, which Lighthouse can catch as a small-target warning (accessibility 95 on some runs, 100 on others). Inherent to moving orbits.
 - Per-route meta for client-side navigation is set in JS; crawlers and link previews get the static per-route HTML.
 - Not yet tested: Firefox, Safari, real phones, OS-level reduced motion, 1920 width.
@@ -151,4 +151,4 @@ Deployed to Vercel and verified on the vercel.app URL (see plan 5.4).
 
 1. Sneha changes GoDaddy DNS for snsmile.in and adds the domain in Vercel → re-check DNS → repeat the live checklist on https://snsmile.in.
 2. Remaining QA: Firefox/Safari, real phone, reduced-motion with OS setting, 1920.
-3. Optional: final illustrated Nyra art; resume PDF without phone number; check mern-chatweb.onrender.com.
+3. Optional: final illustrated the avatar art; resume PDF without phone number; check mern-chatweb.onrender.com.

@@ -2,7 +2,7 @@ import { ArrowLeft } from 'lucide-react';
 import { useEffect, type ReactNode } from 'react';
 import { Link, NavLink, useLocation } from 'react-router';
 import { profile, projects } from '../content';
-import { Nyra } from '../features/character/Nyra';
+import { Avatar } from '../features/character/Avatar';
 import './scene.css';
 
 const NAV = [
@@ -14,7 +14,7 @@ const NAV = [
 ];
 
 /**
- * Shell for every page except the universe: the way home, Nyra riding along in the
+ * Shell for every page except the universe: the way home, Sneha's avatar riding along in the
  * header with a line about the current page, and the section nav.
  */
 export function SceneLayout({ say, reactKey, children, hideCompanion = false }: {
@@ -41,11 +41,11 @@ export function SceneLayout({ say, reactKey, children, hideCompanion = false }: 
         <div className={`companion ${hideCompanion ? 'companion--quiet' : ''}`} aria-live="polite">
           {!hideCompanion && (
             <span className="companion-face" aria-hidden="true">
-              <Nyra crop="face" reactKey={reactKey} />
+              <Avatar crop="face" reactKey={reactKey} />
             </span>
           )}
           <span className="companion-line">
-            <span className="says-who">NYRA ›</span> {say}
+            <span className="says-who">SNEHA ›</span> {say}
           </span>
         </div>
 

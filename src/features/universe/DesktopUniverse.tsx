@@ -3,21 +3,21 @@ import { Link } from 'react-router';
 import { profile, projects } from '../../content';
 import { useFitScale } from '../../hooks/useFitScale';
 import { useUi } from '../../state/ui';
-import { Nyra } from '../character/Nyra';
-import { NyraSays } from '../character/NyraSays';
+import { Avatar } from '../character/Avatar';
+import { AvatarSays } from '../character/AvatarSays';
 import { PanelHost } from '../panels/PanelHost';
 import { QueryBar } from '../query/QueryBar';
 import { OrbitGuides, OrbitPlane } from './OrbitSystem';
 import { TopBar } from './TopBar';
 
 /**
- * Calm home: a hero on the left, Nyra and the orbit on the right, one top bar.
+ * Calm home: a hero on the left, the avatar and the orbit on the right, one top bar.
  * The detail panel only appears when something is selected.
  * 1440×900 composition, scaled to fit the window.
  */
 const W = 1440;
 const H = 900;
-const CX = 900; // orbit centre = the sphere in Nyra's hands
+const CX = 900; // orbit centre = the sphere in the avatar's hands
 const CY = 480;
 
 export function DesktopUniverse() {
@@ -32,12 +32,12 @@ export function DesktopUniverse() {
           <OrbitGuides cx={CX} cy={CY} />
         </svg>
 
-        <div className="nyra-slot" style={{ left: CX - 210, top: CY - 415, width: 420 }}>
-          <Nyra reactKey={selected} />
+        <div className="avatar-slot" style={{ left: CX - 210, top: CY - 415, width: 420 }}>
+          <Avatar reactKey={selected} />
         </div>
-        <div className="nyra-fade" style={{ left: CX - 250, top: CY + 110 }} aria-hidden="true" />
+        <div className="avatar-fade" style={{ left: CX - 250, top: CY + 110 }} aria-hidden="true" />
 
-        <NyraSays fade className="says--desktop" style={{ left: CX + 100, top: CY - 304 }} />
+        <AvatarSays fade className="says--desktop" style={{ left: CX + 100, top: CY - 304 }} />
 
         <header className="brand">
           <span className="brand-mark" aria-hidden="true" />
@@ -65,13 +65,13 @@ export function DesktopUniverse() {
           <span>PLAIN VIEW</span>
         </Link>
 
-        {/* After the hero in the DOM so Tab order reads nav → hero → Nyra → skills → panel. */}
+        {/* After the hero in the DOM so Tab order reads nav → hero → avatar → skills → panel. */}
         <button
           type="button"
-          className="nyra-hit"
+          className="avatar-hit"
           style={{ left: CX - 70, top: CY - 352 }}
           onClick={() => select('about')}
-          aria-label="About Sneha: talk to Nyra"
+          aria-label="About Sneha"
         />
         <OrbitPlane cx={CX} cy={CY} />
 

@@ -5,7 +5,7 @@ import '@fontsource/hanken-grotesk/500.css';
 import '@fontsource/ibm-plex-mono/400.css';
 import '../styles/index.css';
 import { profile, skills } from '../content';
-import { Nyra } from '../features/character/Nyra';
+import { Avatar } from '../features/character/Avatar';
 
 /** Dev-only: the 1200×630 social card, screenshotted into public/og.png. */
 function OgCard() {
@@ -24,7 +24,7 @@ function OgCard() {
         ))}
       </svg>
       <div style={{ position: 'absolute', left: 700, top: 20, width: 360 }}>
-        <Nyra crop="bust" />
+        <Avatar crop="bust" />
       </div>
       <div style={{ position: 'absolute', left: 72, top: 92, width: 600 }}>
         <div className="kicker" style={{ fontSize: 15 }}><span className="avail-dot" />OPEN TO FREELANCE · {profile.location.toUpperCase()}</div>

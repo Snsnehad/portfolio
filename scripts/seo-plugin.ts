@@ -86,7 +86,7 @@ function headTags(meta: RouteMeta, url: string): string {
     `<meta property="og:image" content="${esc(abs('/og.png'))}" />`,
     `<meta property="og:image:width" content="1200" />`,
     `<meta property="og:image:height" content="630" />`,
-    `<meta property="og:image:alt" content="${esc(`${profile.name}, freelance backend developer: Nyra holding a glowing sphere with skills in orbit`)}" />`,
+    `<meta property="og:image:alt" content="${esc(`${profile.name}, freelance backend developer: illustrated avatar holding a glowing sphere with skills in orbit`)}" />`,
     `<meta name="twitter:card" content="summary_large_image" />`,
     `<meta name="twitter:title" content="${esc(meta.title)}" />`,
     `<meta name="twitter:description" content="${esc(meta.description)}" />`,

@@ -1,6 +1,6 @@
-# Character Brief: Nyra
+# Character Brief: Sneha's avatar
 
-For an illustrator (or for evaluating any art Sneha sources). Nyra is an **original** character. Do not
+For an illustrator (or for evaluating any art Sneha sources). The avatar is an **original** anime-style character that represents Sneha; on the site it speaks as her, in first person. Do not
 reference, trace or resemble any existing anime character.
 
 ## Role

@@ -6,14 +6,14 @@ import { useFitScale } from '../../hooks/useFitScale';
 import { useFocusTrap } from '../../hooks/useFocusTrap';
 import { usePrefersReducedMotion } from '../../hooks/useMediaQuery';
 import { useUi } from '../../state/ui';
-import { Nyra } from '../character/Nyra';
-import { NyraSays } from '../character/NyraSays';
+import { Avatar } from '../character/Avatar';
+import { AvatarSays } from '../character/AvatarSays';
 import { ItemPanel } from '../panels/ItemPanel';
 import { panelModel } from '../panels/model';
 import { QueryBar } from '../query/QueryBar';
 import { useLighting } from './useLighting';
 
-/** Core skills sit on the half-arc behind Nyra's head (positions in the 390-wide stage). */
+/** Core skills sit on the half-arc behind the avatar's head (positions in the 390-wide stage). */
 const ARC_ORBS: { id: ItemId; x: number; y: number }[] = [
   { id: 'qdrant', x: 64, y: 150 },
   { id: 'hybrid', x: 126, y: 77 },
@@ -127,11 +127,11 @@ export function MobileUniverse() {
             <path d="M21 198 A175 175 0 0 1 371 198" fill="none" stroke="rgba(107,76,255,.38)" strokeDasharray="2 6" />
             <path d="M56 198 A140 140 0 0 1 336 198" fill="none" stroke="rgba(61,217,255,.45)" />
           </svg>
-          <div className="m-nyra">
-            <Nyra reactKey={selected} />
+          <div className="m-avatar">
+            <Avatar reactKey={selected} />
           </div>
           <div className="m-fade" aria-hidden="true" />
-          <button type="button" className="nyra-hit nyra-hit--m" onClick={() => select('about')} aria-label="About Sneha: talk to Nyra" />
+          <button type="button" className="avatar-hit avatar-hit--m" onClick={() => select('about')} aria-label="About Sneha" />
           {ARC_ORBS.map((o) => {
             const s = skills.find((x) => x.id === o.id)!;
             return (
@@ -147,7 +147,7 @@ export function MobileUniverse() {
         </div>
       </div>
 
-      <NyraSays className="says--m" />
+      <AvatarSays className="says--m" />
 
       <nav className="m-strip" aria-label="All skills">
         <div className="kicker m-pad">ORBIT · SWIPE ›</div>

@@ -38,7 +38,7 @@ export interface Skill {
   label: string;
   title: string;
   sub?: string;
-  /** Nyra's line when selected */
+  /** The avatar's line when selected (Sneha, first person) */
   say: string;
   body: string;
   usedIn: Usage[];

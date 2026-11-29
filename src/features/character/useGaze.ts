@@ -2,7 +2,7 @@ import { useEffect, type RefObject } from 'react';
 import { usePrefersReducedMotion } from '../../hooks/useMediaQuery';
 
 /**
- * Moves Nyra's irises toward the pointer by setting --gx / --gxr / --gy on the svg.
+ * Moves the avatar's irises toward the pointer by setting --gx / --gxr / --gy on the svg.
  * Works for any crop: the eye position is measured from the rendered eye itself.
  * One pointermove listener, at most one style write per animation frame.
  */
@@ -16,7 +16,7 @@ export function useGaze(svgRef: RefObject<SVGSVGElement | null>, max = 2.6) {
     let py = 0;
     const apply = () => {
       frame = 0;
-      const eye = svg.querySelector('.nyra-eye');
+      const eye = svg.querySelector('.avatar-eye');
       if (!eye) return;
       const b = eye.getBoundingClientRect();
       const dx = px - (b.left + b.width);
