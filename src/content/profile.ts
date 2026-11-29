@@ -9,10 +9,10 @@ export const profile: Profile = {
     'Experienced in PostgreSQL, MongoDB, vector databases, semantic search, embeddings, RAG pipelines, and Model Context Protocol (MCP) integrations.',
     'Skilled in backend architecture, database optimization, cloud infrastructure, and developing reliable production systems.',
   ],
-  // PENDING: Sneha to confirm which email is public. Phone number intentionally omitted.
-  email: null,
+  // From the resume's links. Phone number intentionally omitted.
+  email: 'janhvi9415@gmail.com',
   github: 'https://github.com/Snsnehad',
-  linkedin: null, // PENDING
+  linkedin: 'https://linkedin.com/in/sneha-dwivedi-1a0701208',
   resumePdf: '/resume/Sneha_Dwivedi_Resume.pdf',
   education: {
     degree: 'B.Tech in Electrical Engineering',

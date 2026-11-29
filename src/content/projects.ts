@@ -26,8 +26,7 @@ export const projects: Project[] = [
     skills: ['fastapi', 'rag', 'hybrid'],
     meta: 'RAG · FastAPI · LLM',
     links: [
-      // PENDING: medisuperbot-frontend.vercel.app (repo homepage) returned 404 on 2026-11-29.
-      { label: 'Live', url: null },
+      { label: 'Live', url: 'https://medisuperbot-frontend-jz42.vercel.app/' },
       { label: 'GitHub · backend', url: 'https://github.com/Snsnehad/medisuperbot_backend' },
       { label: 'GitHub · frontend', url: 'https://github.com/Snsnehad/medisuperbot_frontend' },
     ],
@@ -53,7 +52,7 @@ export const projects: Project[] = [
     ],
     skills: ['auth', 'mongo', 'node', 'fastapi'],
     meta: 'JWT · RBAC · MongoDB',
-    links: [{ label: 'Live', url: null }], // PENDING
+    links: [{ label: 'Live', url: 'https://ledgerface.com' }],
     keywords: ['multi-role', 'commercial', 'platform', 'jwt', 'rbac', 'tax', 'orders', 'mongodb', 'mern', 'dashboards'],
   },
   {
@@ -78,8 +77,9 @@ export const projects: Project[] = [
     skills: ['socket', 'auth', 'react'],
     meta: 'Socket.IO · JWT · Zustand',
     links: [
-      { label: 'Live', url: null }, // PENDING
-      { label: 'GitHub', url: null }, // PENDING
+      // Hosted on Render's free tier: did not respond within 150s on 2026-11-29 (asleep or suspended).
+      { label: 'Live', url: 'https://mern-chatweb.onrender.com' },
+      { label: 'GitHub', url: 'https://github.com/Snsnehad/Mern-ChatWeb' },
     ],
     keywords: ['realtime', 'real-time', 'chat', 'messaging', 'socket.io', 'websocket', 'jwt', 'zustand', 'lighthouse'],
   },

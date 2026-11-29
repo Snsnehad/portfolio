@@ -6,7 +6,7 @@ export const stations: Record<StationId, { label: string; kicker: string; say: s
   experience: { label: 'Experience', kicker: 'EXPERIENCE · COMET TRAIL', say: 'The trail runs from ZA Charity Feed to Yenta.' },
   education: { label: 'Education', kicker: 'EDUCATION · MOON', say: 'Electrical engineering first. Then backend systems.' },
   resume: { label: 'Resume', kicker: 'RESUME · DATA CRYSTAL', say: 'The whole record, as a PDF.' },
-  github: { label: 'GitHub', kicker: 'GITHUB · SATELLITE', say: 'GitHub satellite. Its link is still on its way.' },
-  linkedin: { label: 'LinkedIn', kicker: 'LINKEDIN · SATELLITE', say: 'LinkedIn satellite. Its link is still on its way.' },
+  github: { label: 'GitHub', kicker: 'GITHUB · SATELLITE', say: 'GitHub satellite. The code lives here.' },
+  linkedin: { label: 'LinkedIn', kicker: 'LINKEDIN · SATELLITE', say: 'LinkedIn satellite. The professional record.' },
   contact: { label: 'Contact', kicker: 'CONTACT · BEACON', say: 'Beacon on. Sneha reads these.' },
 };

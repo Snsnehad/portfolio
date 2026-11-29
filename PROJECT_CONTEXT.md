@@ -91,11 +91,11 @@ See `IMPLEMENTATION_PLAN.md`: 2.7 review, 3.6 (react animation), 3.8 (Plain view
 
 ## Missing information (asked, not yet answered)
 
-1. LinkedIn URL. (GitHub done: https://github.com/Snsnehad, confirmed 2026-11-29.)
-2. MediSuperBot live URL (repos done: Snsnehad/medisuperbot_backend + _frontend; the frontend repo's homepage
-   medisuperbot-frontend.vercel.app returned 404 on 2026-11-29); LedgerFace live URL; Messaging app live + repo URLs
-   (Snsnehad/Mern-ChatWeb exists but is unconfirmed as this project)
-3. Public email: is `janhvi9415@gmail.com` the one to show? (Phone stays off.)
+1. ~~Links and email~~: done 2026-11-29, extracted from the resume PDF's hyperlinks (email, LinkedIn, GitHub,
+   MediSuperBot live + repos, ledgerface.com, Mern-ChatWeb live + repo). All return 200 except
+   mern-chatweb.onrender.com (no response in 150s: Render free tier asleep or suspended). Sneha to check it.
+2. Resume PDF still shows the phone number; site itself does not.
+3. (reserved)
 4. MediSuperBot internals: LLM, embedding model, vector store, frontend
 5. Messaging app stack: server, database, frontend
 6. LedgerFace: Sneha's specific parts; can the other two Siara projects be named?
