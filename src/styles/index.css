@@ -280,3 +280,18 @@ button { font: inherit; }
   .spin, .twinkle, .flow-packet, .m-sheet, .m-scrim, .panel-in { animation: none !important; }
   .orb, .orb-label, .sk, .m-proj, .orb-dot, .says--fade, .hero, .frame--slide { transition: none; animation: none; }
 }
+
+/* ── Search results ───────────────────────────────────── */
+.query-results { margin: 6px 0 0; padding: 0; list-style: none; max-height: 300px; overflow-y: auto; border: 1px solid rgba(107, 76, 255, .35); background: rgba(8, 11, 32, .94); scrollbar-width: thin; scrollbar-color: rgba(107, 76, 255, .5) transparent; }
+.query-results li + li { border-top: 1px solid rgba(107, 76, 255, .2); }
+.query-result { display: grid; grid-template-columns: auto 1fr; gap: 4px 10px; width: 100%; padding: 10px 12px; background: none; border: 0; color: inherit; text-align: left; cursor: pointer; }
+.query-result:hover, .query-result:focus-visible { background: rgba(61, 217, 255, .08); outline: none; }
+.query-kind { grid-row: 1; align-self: center; padding: 1px 6px; border: 1px solid rgba(143, 162, 255, .4); font-family: var(--font-mono); font-size: 9.5px; letter-spacing: .12em; text-transform: uppercase; color: #A9AFDC; }
+.query-kind--project { border-color: rgba(255, 111, 174, .5); color: #FFC2DC; }
+.query-kind--experience { border-color: rgba(91, 227, 168, .5); color: #A8F0CF; }
+.query-kind--skill { border-color: rgba(61, 217, 255, .5); color: #C8F4FF; }
+.query-label { grid-row: 1; font-size: 14px; font-weight: 600; color: #EEF0FF; }
+.query-snippet { grid-column: 1 / -1; font-size: 12.5px; line-height: 1.45; color: var(--color-ink-soft); }
+/* Focused search on desktop: the hero's role line and buttons step aside for the results. */
+.hero:has(.query-results) .hero-role, .hero:has(.query-results) .hero-ctas { display: none; }
+.stage:has(.query-results) .plain-link { opacity: 0; pointer-events: none; }

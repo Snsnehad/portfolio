@@ -1,10 +1,10 @@
 import { Search, X } from 'lucide-react';
 import { useEffect, useId, useRef, useState } from 'react';
-import { titleOf } from '../../content';
 import { useUi } from '../../state/ui';
 import { useLighting } from '../universe/useLighting';
 
-const isMac = typeof navigator !== 'undefined' && /Mac|iPhone|iPad/.test(navigator.platform);
+const MAX_RESULTS = 5;
+const isMac =typeof navigator !== 'undefined' && /Mac|iPhone|iPad/.test(navigator.platform);
 
 /**
  * BM25 search over the portfolio. `pill` starts as a small "Search my work" button that
@@ -66,7 +66,10 @@ export function QueryBar({ compact = false, pill = false }: { compact?: boolean;
             if (e.key === 'Enter' && hits[0]) select(hits[0].id);
             if (e.key === 'Escape') { e.stopPropagation(); close(); }
           }}
-          onBlur={() => { if (pill && !query.trim()) setOpen(false); }}
+          onBlur={(e) => {
+            // Stay open while focus moves into the results list.
+            if (pill && !query.trim() && !e.currentTarget.closest('.query')?.contains(e.relatedTarget as Node)) setOpen(false);
+          }}
           placeholder={compact ? 'Search my work…' : 'try “realtime”, “auth” or “vector”'}
           autoComplete="off"
           spellCheck={false}
@@ -80,9 +83,22 @@ export function QueryBar({ compact = false, pill = false }: { compact?: boolean;
       <div className="query-hint" aria-live="polite">
         {querying &&
           (hits.length
-            ? <>{hits.length} lit · best: <b>{titleOf(hits[0].id)}</b> · Enter opens it</>
-            : <>Nothing in the index matches that.</>)}
+            ? <>{hits.length} result{hits.length === 1 ? '' : 's'} · Enter opens the first</>
+            : <>Nothing matches that. Try “FastAPI”, “Yenta”, “freelance” or “education”.</>)}
       </div>
+      {querying && hits.length > 0 && (
+        <ul className="query-results" aria-label="Search results">
+          {hits.slice(0, MAX_RESULTS).map((h) => (
+            <li key={h.key}>
+              <button type="button" className="query-result" onMouseDown={(e) => e.preventDefault()} onClick={() => select(h.id)}>
+                <span className={`query-kind query-kind--${h.kind.toLowerCase()}`}>{h.kind}</span>
+                <span className="query-label">{h.label}</span>
+                <span className="query-snippet">{h.snippet}</span>
+              </button>
+            </li>
+          ))}
+        </ul>
+      )}
     </div>
   );
 }
