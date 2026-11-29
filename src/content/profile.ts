@@ -11,7 +11,7 @@ export const profile: Profile = {
   ],
   // PENDING: Sneha to confirm which email is public. Phone number intentionally omitted.
   email: null,
-  github: null, // PENDING
+  github: 'https://github.com/Snsnehad',
   linkedin: null, // PENDING
   resumePdf: '/resume/Sneha_Dwivedi_Resume.pdf',
   education: {

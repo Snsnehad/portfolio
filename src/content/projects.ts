@@ -26,8 +26,10 @@ export const projects: Project[] = [
     skills: ['fastapi', 'rag', 'hybrid'],
     meta: 'RAG · FastAPI · LLM',
     links: [
-      { label: 'Live', url: null }, // PENDING
-      { label: 'GitHub', url: null }, // PENDING
+      // PENDING: medisuperbot-frontend.vercel.app (repo homepage) returned 404 on 2026-11-29.
+      { label: 'Live', url: null },
+      { label: 'GitHub · backend', url: 'https://github.com/Snsnehad/medisuperbot_backend' },
+      { label: 'GitHub · frontend', url: 'https://github.com/Snsnehad/medisuperbot_frontend' },
     ],
     keywords: ['rag', 'ai', 'llm', 'pdf', 'medical', 'chatbot', 'assistant', 'embeddings', 'vector', 'chunking'],
   },
