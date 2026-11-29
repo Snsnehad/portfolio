@@ -1,243 +1,154 @@
-import { useCallback, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { ArrowUpRight } from 'lucide-react';
+import { useEffect, useMemo } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router';
 import {
   profile, projectById, projects, roleById, roles, skillById, skills,
-  type ItemId, type ProjectId, type Ring, type RoleId, type SkillId,
+  type ProjectId, type Ring, type RoleId, type SkillId,
 } from '../content';
-import { ItemPanel } from '../features/panels/ItemPanel';
-import { panelModel, type PanelModel } from '../features/panels/model';
 import { useDocumentMeta } from '../hooks/useDocumentMeta';
-import { useMediaQuery } from '../hooks/useMediaQuery';
 import { SceneLayout } from '../layout/SceneLayout';
 
 /**
- * Evidence graph: skills on the left, the roles and projects where they were used on the right,
- * one line per "used here". Selecting either side lights its connections, so every skill is
- * backed by a place it was actually used (from src/content usedIn + project skills).
+ * Skills as an editorial index: three numbered sections, one row per skill with what I did
+ * and where I used it. Strongest first, headline skills marked; no bars, stars or diagrams.
+ * A filter by job or project fades the skills not used there.
+ * (Based on recruiter/portfolio research: evidence on every skill, lead with your strongest.)
  */
 
-type Target = { kind: 'role'; id: RoleId } | { kind: 'project'; id: ProjectId };
-type NodeKey = `skill:${SkillId}` | `role:${RoleId}` | `project:${ProjectId}`;
+type Place = `role:${RoleId}` | `project:${ProjectId}`;
 
-const RING_NAME: Record<Ring, string> = { core: 'AI & search', service: 'Backend & data', infra: 'Cloud & frontend' };
-const tKey = (t: Target): NodeKey => `${t.kind}:${t.id}` as NodeKey;
+const SECTIONS: { ring: Ring; title: string; order: SkillId[] }[] = [
+  { ring: 'core', title: 'AI & search', order: ['hybrid', 'rag', 'qdrant', 'mcp'] },
+  { ring: 'service', title: 'Backend & data', order: ['fastapi', 'postgres', 'auth', 'node', 'mongo', 'socket'] },
+  { ring: 'infra', title: 'Cloud & frontend', order: ['aws', 'docker', 'react', 'cloudflare'] },
+];
+/** Headline skills: the ones to read first. */
+const HEADLINE = new Set<SkillId>(['hybrid', 'rag', 'qdrant', 'fastapi', 'postgres']);
 
-function buildEdges() {
-  const edges: { skill: SkillId; target: NodeKey }[] = [];
-  const seen = new Set<string>();
-  const add = (skill: SkillId, target: NodeKey) => {
-    const k = `${skill}|${target}`;
-    if (!seen.has(k)) { seen.add(k); edges.push({ skill, target }); }
-  };
-  for (const s of skills) for (const u of s.usedIn) add(s.id, tKey(u.ref.kind === 'role' ? { kind: 'role', id: u.ref.id } : { kind: 'project', id: u.ref.id }));
-  for (const p of projects) for (const s of p.skills) add(s, `project:${p.id}`);
-  return edges;
+function placesOf(id: SkillId): Place[] {
+  const out = new Set<Place>();
+  for (const u of skillById[id].usedIn) out.add(u.ref.kind === 'role' ? `role:${u.ref.id}` : `project:${u.ref.id}`);
+  for (const p of projects) if (p.skills.includes(id)) out.add(`project:${p.id}`);
+  // Jobs first (newest first), then projects.
+  const rank = (p: Place) => (p.startsWith('role:') ? roles.findIndex((r) => `role:${r.id}` === p) : 10 + projects.findIndex((x) => `project:${x.id}` === p));
+  return [...out].sort((a, b) => rank(a) - rank(b));
 }
 
-function hashToKey(hash: string): NodeKey | null {
+const placeName = (p: Place) => (p.startsWith('role:') ? roleById[p.slice(5) as RoleId].org : projectById[p.slice(8) as ProjectId].title);
+
+function parseFilter(hash: string): Place | null {
   const h = decodeURIComponent(hash.slice(1));
-  if (h in skillById) return `skill:${h as SkillId}`;
-  if (h.startsWith('role-') && h.slice(5) in roleById) return `role:${h.slice(5) as RoleId}`;
-  if (h.startsWith('project-') && h.slice(8) in projectById) return `project:${h.slice(8) as ProjectId}`;
+  if (h.startsWith('at-')) {
+    const id = h.slice(3);
+    if (id in roleById) return `role:${id as RoleId}`;
+    if (id in projectById) return `project:${id as ProjectId}`;
+  }
   return null;
-}
-const keyToHash = (k: NodeKey) => {
-  const [kind, id] = k.split(':');
-  return kind === 'skill' ? id : `${kind}-${id}`;
-};
-
-function roleModel(id: RoleId, skillIds: SkillId[]): PanelModel {
-  const r = roleById[id];
-  return {
-    id: 'experience', kicker: `EXPERIENCE · ${r.period.toUpperCase()}`, title: r.org, sub: r.title,
-    say: `${r.org}: ${skillIds.length} skills used here.`,
-    paragraphs: [], bulletsLabel: 'WHAT I DID', bullets: r.bullets,
-    chipsLabel: 'SKILLS USED HERE', chips: skillIds.map((s) => ({ id: s, label: skillById[s].title, tone: 'data' as const })),
-    enter: { to: '/experience', label: 'See all roles' },
-  };
 }
 
 export default function SkillsPage() {
   useDocumentMeta();
   const { hash } = useLocation();
   const navigate = useNavigate();
-  const wide = useMediaQuery('(min-width: 900px)');
-  const edges = useMemo(buildEdges, []);
-  const selected = hashToKey(hash);
-  const [hover, setHover] = useState<NodeKey | null>(null);
-  const active = hover ?? selected;
+  const filter = parseFilter(hash);
+  const focusSkill = !filter && decodeURIComponent(hash.slice(1)) in skillById ? (hash.slice(1) as SkillId) : null;
 
-  const skillsOf = useCallback((k: NodeKey) => edges.filter((e) => e.target === k).map((e) => e.skill), [edges]);
-  const targetsOf = useCallback((s: SkillId) => edges.filter((e) => e.skill === s).map((e) => e.target), [edges]);
+  const places = useMemo(() => Object.fromEntries(skills.map((s) => [s.id, placesOf(s.id)])) as Record<SkillId, Place[]>, []);
+  const matching = filter ? skills.filter((s) => places[s.id].includes(filter)).length : skills.length;
 
-  const lit = useMemo(() => {
-    if (!active) return null;
-    if (active.startsWith('skill:')) return new Set<string>([active, ...targetsOf(active.slice(6) as SkillId)]);
-    return new Set<string>([active, ...skillsOf(active).map((s) => `skill:${s}`)]);
-  }, [active, skillsOf, targetsOf]);
+  // Deep links like /skills#qdrant (from the home panel and experience tags) scroll to that row.
+  useEffect(() => {
+    if (focusSkill) document.getElementById(`skill-${focusSkill}`)?.scrollIntoView({ block: 'center' });
+  }, [focusSkill]);
 
-  const pick = (k: NodeKey) => navigate({ hash: keyToHash(k) }, { replace: true, preventScrollReset: true });
-  const onChip = (id: ItemId) => {
-    if (id in skillById) pick(`skill:${id as SkillId}`);
-    else if (id in projectById) navigate(`/projects/${id}`, { viewTransition: true });
-  };
+  const setFilter = (p: Place | null) =>
+    navigate({ hash: p ? `at-${p.split(':')[1]}` : '' }, { replace: true, preventScrollReset: true });
 
-  // Measure node positions and draw one curve per edge (desktop only).
-  const graph = useRef<HTMLDivElement>(null);
-  const [paths, setPaths] = useState<{ key: string; d: string; skill: SkillId; target: NodeKey }[]>([]);
-  const [size, setSize] = useState({ w: 0, h: 0 });
-  useLayoutEffect(() => {
-    const el = graph.current;
-    if (!el || !wide) return;
-    const measure = () => {
-      const box = el.getBoundingClientRect();
-      const pos = (k: string, side: 'r' | 'l') => {
-        const n = el.querySelector<HTMLElement>(`[data-node="${k}"] .ev-anchor`);
-        if (!n) return null;
-        const b = n.getBoundingClientRect();
-        return { x: (side === 'r' ? b.right : b.left) - box.left, y: b.top + b.height / 2 - box.top };
-      };
-      const out: { key: string; d: string; skill: SkillId; target: NodeKey }[] = [];
-      for (const e of edges) {
-        const a = pos(`skill:${e.skill}`, 'r');
-        const b = pos(e.target, 'l');
-        if (!a || !b) continue;
-        const mx = (a.x + b.x) / 2;
-        out.push({ key: `${e.skill}-${e.target}`, d: `M${a.x} ${a.y} C${mx} ${a.y} ${mx} ${b.y} ${b.x} ${b.y}`, skill: e.skill, target: e.target });
-      }
-      setPaths(out);
-      setSize({ w: box.width, h: box.height });
-    };
-    measure();
-    const ro = new ResizeObserver(measure);
-    ro.observe(el);
-    document.fonts?.ready.then(measure);
-    return () => ro.disconnect();
-  }, [edges, wide]);
+  const say = filter
+    ? `At ${placeName(filter)} I used ${matching} of these.`
+    : focusSkill
+      ? `${skillById[focusSkill].title}: I used it at ${places[focusSkill].map(placeName).join(', ')}.`
+      : 'Strongest first. Filter by a job or project to see what I used there.';
 
-  const model: PanelModel | null = !selected ? null
-    : selected.startsWith('skill:') ? { ...panelModel(selected.slice(6) as SkillId), enter: undefined }
-    : selected.startsWith('role:') ? roleModel(selected.slice(5) as RoleId, skillsOf(selected))
-    : panelModel(selected.slice(8) as ProjectId);
-
-  const cls = (k: string) => (lit ? (lit.has(k) ? (k === active ? 'is-on' : 'is-lit') : 'is-far') : '');
-  const usedAt = (s: SkillId) => targetsOf(s).map((t) => (t.startsWith('role:') ? roleById[t.slice(5) as RoleId].org : projectById[t.slice(8) as ProjectId].title));
-  const list = (xs: string[]) => (xs.length > 1 ? `${xs.slice(0, -1).join(', ')} and ${xs[xs.length - 1]}` : xs[0] ?? '');
-  const say = !selected ? 'Pick a skill to see where I used it, or a job or project to see its skills.'
-    : selected.startsWith('skill:') ? `${skillById[selected.slice(6) as SkillId].title}: I used it at ${list(usedAt(selected.slice(6) as SkillId))}.`
-    : model!.say;
-  const nodeEvents = (k: NodeKey) => ({
-    onClick: () => pick(k),
-    onMouseEnter: () => setHover(k),
-    onFocus: () => setHover(k),
-    onBlur: () => setHover(null),
-    'aria-pressed': selected === k,
-  });
-
-  const detail = model && (
-    <ItemPanel model={model} headingId="ev-detail-title" onPick={onChip} />
-  );
+  const chips: { place: Place | null; label: string }[] = [
+    { place: null, label: 'All' },
+    ...roles.map((r) => ({ place: `role:${r.id}` as Place, label: r.org.replace(' Foundation', '') })),
+    ...projects.map((p) => ({ place: `project:${p.id}` as Place, label: p.title })),
+  ];
 
   return (
-    <SceneLayout say={say} reactKey={selected ?? 'skills'}>
-      <header className="page-head ev-head">
-        <div className="kicker">SKILLS · EACH ONE BACKED BY WHERE I USED IT</div>
-        <h1 className="page-title">Skills, <i>with evidence</i></h1>
-        <p className="page-lede">Each line is a place I used the skill. Pick a skill, job or project.</p>
+    <SceneLayout say={say} reactKey={filter ?? focusSkill ?? 'skills'}>
+      <header className="page-head sk-head">
+        <div className="kicker">SKILLS · {skills.length} IN PRACTICE</div>
+        <h1 className="page-title">Skills, <i>in practice</i></h1>
+        <p className="page-lede">What I use, what I did with it, and where. Strongest first; <span className="sk-mark-inline" aria-hidden="true" /> marks the ones I lean on most.</p>
       </header>
 
-      <div className="ev-wrap">
-        <div ref={graph} className="ev" onMouseLeave={() => setHover(null)}>
-          {wide && (
-            <svg className="ev-lines" width={size.w} height={size.h} aria-hidden="true">
-              {paths.map((p) => {
-                const on = !!active && (active === `skill:${p.skill}` || active === p.target);
-                return <path key={p.key} d={p.d} className={on ? 'is-on' : lit ? 'is-far' : ''} />;
-              })}
-            </svg>
-          )}
-
-          <div className="ev-col ev-skills">
-            {(['core', 'service', 'infra'] as Ring[]).map((ring) => (
-              <section key={ring} aria-labelledby={`ev-${ring}`}>
-                <h2 id={`ev-${ring}`} className="ev-group">{RING_NAME[ring]}</h2>
-                <ul>
-                  {skills.filter((s) => s.ring === ring).map((s) => (
-                    <li key={s.id} data-node={`skill:${s.id}`}>
-                      <button type="button" className={`ev-node ev-node--skill ${cls(`skill:${s.id}`)}`} {...nodeEvents(`skill:${s.id}`)}>
-                        <span className="ev-name">{s.title}</span>
-                        {!wide && <span className="ev-used">{usedAt(s.id).join(' · ')}</span>}
-                        <span className="ev-anchor" aria-hidden="true" />
-                      </button>
-                      {/* Phones: details open right under the tapped skill instead of at the page bottom. */}
-                      {!wide && selected === `skill:${s.id}` && <div className="detail-frame ev-inline">{detail}</div>}
-                    </li>
-                  ))}
-                </ul>
-              </section>
-            ))}
-          </div>
-
-          {wide && (
-            <div className="ev-col ev-targets">
-              <section aria-labelledby="ev-roles">
-                <h2 id="ev-roles" className="ev-group">Jobs</h2>
-                <ul>
-                  {roles.map((r) => (
-                    <li key={r.id} data-node={`role:${r.id}`}>
-                      <button type="button" className={`ev-node ev-node--target ${cls(`role:${r.id}`)}`} {...nodeEvents(`role:${r.id}`)}>
-                        <span className="ev-anchor" aria-hidden="true" />
-                        <span className="ev-name">{r.org}</span>
-                        <span className="ev-used">{skillsOf(`role:${r.id}`).length} skills</span>
-                      </button>
-                    </li>
-                  ))}
-                </ul>
-              </section>
-              <section aria-labelledby="ev-projects">
-                <h2 id="ev-projects" className="ev-group">Projects</h2>
-                <ul>
-                  {projects.map((p) => (
-                    <li key={p.id} data-node={`project:${p.id}`}>
-                      <button type="button" className={`ev-node ev-node--target ${cls(`project:${p.id}`)}`} {...nodeEvents(`project:${p.id}`)}>
-                        <span className="ev-anchor" aria-hidden="true" />
-                        <span className="ev-name">{p.title}</span>
-                        <span className="ev-used">{skillsOf(`project:${p.id}`).length} skills</span>
-                      </button>
-                    </li>
-                  ))}
-                </ul>
-              </section>
-            </div>
-          )}
+      <div className="sk-filter" role="group" aria-label="Show skills used at">
+        <span className="kicker sk-filter-label">USED AT</span>
+        <div className="sk-chips">
+          {chips.map((c) => {
+            const on = filter === c.place;
+            return (
+              <button key={c.label} type="button" className={`sk-chip ${on ? 'is-on' : ''}`} aria-pressed={on} onClick={() => setFilter(c.place)}>
+                {c.label}
+              </button>
+            );
+          })}
         </div>
-
-        {/* Desktop: details sit beside the graph and stay in view, so a click never means scrolling. */}
-        {wide && (
-          <aside className="detail-frame ev-side" aria-label="Selected item" aria-live="polite">
-            {detail ?? (
-              <div className="ev-empty">
-                <div className="kicker">HOW TO READ THIS</div>
-                <p className="p-text">Skills are on the left, the jobs and projects where I used them on the right.</p>
-                <p className="p-text">Hover to trace the lines; click to see the details here.</p>
-              </div>
-            )}
-          </aside>
-        )}
       </div>
 
-      <details className="index">
-        <summary className="p-sect">Show the full skill list from my résumé</summary>
-        <dl className="index-grid">
-          {profile.skillGroups.map((g) => (
-            <div key={g.label} className="index-group">
-              <dt className="kicker">{g.label.toUpperCase()}</dt>
-              <dd>{g.items.join(' · ')}</dd>
-            </div>
-          ))}
-        </dl>
-        <p className="fine">Projects: {projects.map((p, i) => (<span key={p.id}>{i > 0 && ' · '}<Link to={`/projects/${p.id}`} viewTransition>{p.title}</Link></span>))}</p>
-      </details>
+      {SECTIONS.map((sec, i) => (
+        <section key={sec.ring} className="sk-section" aria-labelledby={`sk-${sec.ring}`}>
+          <h2 id={`sk-${sec.ring}`} className="sk-section-title">
+            <span className="sk-num">{String(i + 1).padStart(2, '0')}</span> {sec.title}
+          </h2>
+          <ul className="sk-rows">
+            {sec.order.map((id) => {
+              const s = skillById[id];
+              const used = places[id];
+              const dim = !!filter && !used.includes(filter);
+              return (
+                <li key={id} id={`skill-${id}`} className={`sk-row ${dim ? 'is-dim' : ''} ${focusSkill === id ? 'is-focus' : ''}`}>
+                  <h3 className="sk-name">
+                    {HEADLINE.has(id) && <span className="sk-mark" title="A skill I lean on most"><span className="sr-only">Headline skill: </span></span>}
+                    {s.title}
+                  </h3>
+                  <div className="sk-detail">
+                    <p className="sk-body">{s.body}</p>
+                    <p className="sk-used">
+                      {used.map((p, j) => (
+                        <span key={p}>
+                          {j > 0 && <span aria-hidden="true"> · </span>}
+                          {p.startsWith('project:')
+                            ? <Link to={`/projects/${p.slice(8)}`} viewTransition className={filter === p ? 'is-match' : ''}>{placeName(p)} <ArrowUpRight size={11} aria-hidden="true" /></Link>
+                            : <span className={filter === p ? 'is-match' : ''}>{placeName(p)}</span>}
+                        </span>
+                      ))}
+                    </p>
+                  </div>
+                </li>
+              );
+            })}
+          </ul>
+        </section>
+      ))}
+
+      <section className="sk-section sk-also" aria-labelledby="sk-also">
+        <h2 id="sk-also" className="sk-section-title"><span className="sk-num">04</span> Also used</h2>
+        <p className="sk-body">{profile.indexOnlySkills.join(' · ')}, and the everyday tools: Git, GitHub, Postman, VS Code.</p>
+        <details className="index">
+          <summary className="p-sect">Show the full skill list from my résumé</summary>
+          <dl className="index-grid">
+            {profile.skillGroups.map((g) => (
+              <div key={g.label} className="index-group">
+                <dt className="kicker">{g.label.toUpperCase()}</dt>
+                <dd>{g.items.join(' · ')}</dd>
+              </div>
+            ))}
+          </dl>
+        </details>
+      </section>
     </SceneLayout>
   );
 }

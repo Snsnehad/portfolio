@@ -42,7 +42,7 @@ export function panelModel(id: ItemId): PanelModel {
 }
 
 function enterFor(id: ItemId): PanelModel['enter'] {
-  if (isSkill(id)) return { to: `/skills#${id}`, label: 'See it on the skills map' };
+  if (isSkill(id)) return { to: `/skills#${id}`, label: 'See where I used it' };
   if (isProject(id)) return { to: `/projects/${id}`, label: 'Enter the system' };
   return ENTER[id];
 }
