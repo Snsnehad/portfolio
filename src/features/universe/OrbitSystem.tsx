@@ -73,12 +73,12 @@ export function OrbitGuides({ cx, cy }: { cx: number; cy: number }) {
   };
   return (
     <g aria-hidden="true">
-      <ellipse cx={cx} cy={cy} rx={RINGS.infra.r} ry={RINGS.infra.r * TILT} fill="none" stroke="rgba(107,76,255,.32)" strokeDasharray="2 6" />
-      <ellipse cx={cx} cy={cy} rx={RINGS.service.r} ry={RINGS.service.r * TILT} fill="none" stroke="rgba(107,76,255,.42)" />
-      <ellipse cx={cx} cy={cy} rx={RINGS.core.r} ry={RINGS.core.r * TILT} fill="none" stroke="rgba(61,217,255,.45)" />
-      {label('infra', 'INFRASTRUCTURE', '#8C93D6')}
-      {label('service', 'SERVICE LAYER', '#8C93D6')}
-      {label('core', 'RETRIEVAL CORE', '#7FE3FF')}
+      <ellipse cx={cx} cy={cy} rx={RINGS.infra.r} ry={RINGS.infra.r * TILT} fill="none" stroke="rgba(154, 145, 131,.32)" strokeDasharray="2 6" />
+      <ellipse cx={cx} cy={cy} rx={RINGS.service.r} ry={RINGS.service.r * TILT} fill="none" stroke="rgba(154, 145, 131,.42)" />
+      <ellipse cx={cx} cy={cy} rx={RINGS.core.r} ry={RINGS.core.r * TILT} fill="none" stroke="rgba(232, 163, 61,.45)" />
+      {label('infra', 'INFRASTRUCTURE', '#9A9183')}
+      {label('service', 'SERVICE LAYER', '#9A9183')}
+      {label('core', 'RETRIEVAL CORE', '#E8A33D')}
     </g>
   );
 }

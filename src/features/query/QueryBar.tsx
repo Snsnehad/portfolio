@@ -54,7 +54,7 @@ export function QueryBar({ compact = false, pill = false }: { compact?: boolean;
     <div className={`query ${compact ? 'query--compact' : ''} ${pill ? 'query--pill' : ''}`}>
       <label htmlFor={id} className={compact || pill ? 'sr-only' : 'kicker query-label'}>Search my work</label>
       <div className="query-box">
-        <Search size={17} strokeWidth={1.6} aria-hidden="true" color="#3DD9FF" />
+        <Search size={17} strokeWidth={1.6} aria-hidden="true" color="#E8A33D" />
         <input
           ref={input}
           id={id}

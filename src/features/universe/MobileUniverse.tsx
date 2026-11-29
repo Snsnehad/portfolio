@@ -116,16 +116,16 @@ export function MobileUniverse() {
           <div className="kicker"><span className="avail-dot" aria-hidden="true" />OPEN TO FREELANCE</div>
         </div>
         <Link to="/plain" className="m-plain" aria-label="Plain view: every section as text">
-          <svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18"><path d="M2 4 H16 M2 9 H16 M2 14 H11" stroke="#8FA2FF" strokeWidth="1.4" fill="none" /></svg>
+          <svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18"><path d="M2 4 H16 M2 9 H16 M2 14 H11" stroke="#9A9183" strokeWidth="1.4" fill="none" /></svg>
         </Link>
       </header>
 
       <div className="m-stage-box" style={{ height: 410 * k }}>
         <div className="m-stage" style={{ transform: `translateX(-50%) scale(${k})` }}>
           <svg className="m-arcs" width="390" height="410" viewBox="0 0 390 410" aria-hidden="true">
-            <circle cx="196" cy="230" r="190" fill="rgba(107,76,255,.10)" />
-            <path d="M21 198 A175 175 0 0 1 371 198" fill="none" stroke="rgba(107,76,255,.38)" strokeDasharray="2 6" />
-            <path d="M56 198 A140 140 0 0 1 336 198" fill="none" stroke="rgba(61,217,255,.45)" />
+            <circle cx="196" cy="230" r="190" fill="rgba(154, 145, 131,.10)" />
+            <path d="M21 198 A175 175 0 0 1 371 198" fill="none" stroke="rgba(154, 145, 131,.38)" strokeDasharray="2 6" />
+            <path d="M56 198 A140 140 0 0 1 336 198" fill="none" stroke="rgba(232, 163, 61,.45)" />
           </svg>
           <div className="m-avatar">
             <Avatar reactKey={selected} />

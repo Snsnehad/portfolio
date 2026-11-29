@@ -40,7 +40,7 @@ export function Starfield() {
         const y = r() * h;
         const size = r() * 1.1 + 0.3;
         const a = r() * 0.55 + 0.12;
-        ctx.fillStyle = i % 9 === 0 ? `rgba(168,240,255,${a})` : `rgba(232,236,255,${a})`;
+        ctx.fillStyle = i % 9 === 0 ? `rgba(242, 199, 126,${a})` : `rgba(238, 231, 219,${a})`;
         ctx.beginPath();
         ctx.arc(x, y, size, 0, Math.PI * 2);
         ctx.fill();

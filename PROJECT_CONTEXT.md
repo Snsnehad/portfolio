@@ -152,3 +152,16 @@ Deployed to Vercel and verified on the vercel.app URL (see plan 5.4).
 1. Sneha changes GoDaddy DNS for snsmile.in and adds the domain in Vercel → re-check DNS → repeat the live checklist on https://snsmile.in.
 2. Remaining QA: Firefox/Safari, real phone, reduced-motion with OS setting, 1920.
 3. Optional: final illustrated the avatar art; resume PDF without phone number; check mern-chatweb.onrender.com.
+
+## Design update (2026-11-29)
+
+- **Palette: Ink & Saffron** (Sneha's choice, replacing navy/violet/cyan which read as "AI-generated"):
+  background `#0F0E0C`, surface `#1A1815`, text `#EEE7DB`, muted `#9A9183`, one accent saffron `#E8A33D`.
+  No glows or gradients. The avatar keeps her own colours. Token names in `@theme` are unchanged
+  (`--color-data` is now saffron, `--color-violet` the muted grey).
+- **Home**: calm hero + top bar; panel only on selection; 4 labelled core skills; full-site BM25 search with results.
+- **Avatar renamed from "Nyra" to Sneha** (speaks in first person).
+- **Experience**: vertical list, newest first, 2 highlights per role + "More", 4 quiet tags (NN/g-based).
+- **Skills**: evidence graph. Lines join each skill to the jobs/projects where it was used (`usedIn` + project skills).
+- **Copy**: summary rewritten around evidence; first-person voice; American spelling; Yenta covers APIs + AI;
+  JWT/RBAC used in every job (Sneha confirmed).

@@ -93,10 +93,14 @@ export const skills: Skill[] = [
   },
   {
     id: 'auth', ring: 'service', label: 'JWT · RBAC', title: 'JWT · RBAC', sub: 'Authentication & authorization',
-    say: 'Auth selected. Every role-based system lights up.',
-    body: 'Multi-role authentication and authorization with JWT and role-based access control at Siara Technology; Buyer, Seller, Vendor and Admin access on LedgerFace; JWT auth in the messaging app.',
+    say: 'Auth selected. I have used it in every job so far.',
+    // Sneha confirmed 2026-11-29 that she has used JWT + RBAC in every role.
+    body: 'JWT authentication and role-based access control in every job so far: multi-role auth at Siara Technology, Buyer, Seller, Vendor and Admin access on LedgerFace, and secured APIs at Yenta, CV Dragon and ZA Charity Feed Foundation, plus JWT auth in my messaging app.',
     usedIn: [
-      { ref: { kind: 'role', id: 'siara' } },
+      { ref: { kind: 'role', id: 'yenta' } },
+      { ref: { kind: 'role', id: 'siara' }, note: 'Multi-role authentication and authorization.' },
+      { ref: { kind: 'role', id: 'cvdragon' } },
+      { ref: { kind: 'role', id: 'za' } },
       { ref: { kind: 'project', id: 'ledgerface' }, note: 'Buyer · Seller · Vendor · Admin.' },
       { ref: { kind: 'project', id: 'messaging' } },
     ],
