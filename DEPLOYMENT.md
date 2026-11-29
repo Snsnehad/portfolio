@@ -29,7 +29,7 @@ git push -u origin main
    - Build command: `npm run build`
    - Output directory: `dist`
    - Install command: `npm install`
-4. **Environment variables:** none needed. `SITE_URL=https://snsmile.in` is committed in `.env.production`
+4. **Environment variables:** none needed. `SITE_URL=https://www.snsmile.in` is committed in `.env.production`
    (build-time only: canonical URLs, social-preview tags, `sitemap.xml`; never sent to the browser).
    To override it, set `SITE_URL` in Vercel → Settings → Environment Variables.
 5. **Deploy.** Every push to `main` redeploys; pull requests get preview URLs.
@@ -40,20 +40,21 @@ Each route also has its own pre-built HTML file (with its own title and social t
 ## 4. Custom domain: snsmile.in (GoDaddy)
 
 The domain stays registered at GoDaddy and keeps GoDaddy's nameservers (`ns33/ns34.domaincontrol.com`).
-Only the DNS records change. `SITE_URL=https://snsmile.in` is already set in `.env.production`.
+Only the DNS records change.
 
-**In Vercel** (Project → Settings → Domains):
-1. Add `snsmile.in`.
-2. Add `www.snsmile.in` and choose **Redirect to `snsmile.in`** (one canonical address).
-3. Note the exact records Vercel shows. Use those values if they differ from the ones below.
+**Vercel setup (done 2026-11-29):** `www.snsmile.in` is the primary (Production) domain; `snsmile.in` 308-redirects
+to it. `SITE_URL=https://www.snsmile.in` in `.env.production` matches.
 
 **In GoDaddy** (My Products → snsmile.in → DNS → Manage DNS). State on 2026-11-29:
 
 | Type | Name | Current value | Change to |
 |---|---|---|---|
-| A | `@` | `15.197.148.33` (GoDaddy parking) | `76.76.21.21` (or Vercel's value) |
+| CNAME | `www` | `snsmile.in` | `5fc416cacd53b715.vercel-dns-017.com` (value from Vercel for this project) |
+| A | `@` | `15.197.148.33` (GoDaddy parking) | the A value shown under **snsmile.in** in Vercel → Domains |
 | A | `@` | `3.33.130.190` (GoDaddy parking) | **delete** |
-| CNAME | `www` | `snsmile.in` | `cname.vercel-dns.com` (or Vercel's value) |
+
+(Expand the `snsmile.in` row in Vercel → Domains to see its A record value. Vercel may give a project-specific IP
+rather than the older `76.76.21.21`; use whatever it shows.)
 
 Also:
 - If **Forwarding** is on for the domain (Domain settings → Forwarding), remove it; it overrides the records.
@@ -68,7 +69,7 @@ Resolve-DnsName snsmile.in -Server 8.8.8.8
 Resolve-DnsName www.snsmile.in -Server 8.8.8.8
 ```
 
-`snsmile.in` should return only Vercel's IP, and `www` should be a CNAME to Vercel.
+`www.snsmile.in` should be a CNAME to `…vercel-dns-017.com`, and `snsmile.in` should return only Vercel's IP.
 
 ## 5. After deploying: verify (don't skip)
 
