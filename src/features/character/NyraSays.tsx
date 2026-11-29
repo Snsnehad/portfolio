@@ -1,3 +1,5 @@
+import { useEffect, useState, type CSSProperties } from 'react';
+import { usePrefersReducedMotion } from '../../hooks/useMediaQuery';
 import { useUi } from '../../state/ui';
 import { panelModel } from '../panels/model';
 import { useLighting } from '../universe/useLighting';
@@ -10,13 +12,29 @@ export function useNyraLine(): string {
       ? `${hits.length} match${hits.length === 1 ? '' : 'es'} for “${query.trim()}”. They're lit.`
       : `Nothing in the index for “${query.trim()}”.`;
   }
-  return selected ? panelModel(selected).say : 'Select anything that glows. Or ask me below.';
+  return selected ? panelModel(selected).say : "Hi, I'm Nyra. Click a glowing skill, or me.";
 }
 
-export function NyraSays({ className }: { className?: string }) {
+const SHOW_MS = 6000;
+
+/**
+ * Nyra's line. With `fade`, it appears when the line changes (a click, a search, or on arrival)
+ * and fades after a few seconds, so it doesn't sit on screen as a permanent caption.
+ */
+export function NyraSays({ className, style, fade = false }: { className?: string; style?: CSSProperties; fade?: boolean }) {
   const line = useNyraLine();
+  const reduce = usePrefersReducedMotion();
+  const [visible, setVisible] = useState(true);
+
+  useEffect(() => {
+    if (!fade) return;
+    setVisible(true);
+    const t = window.setTimeout(() => setVisible(false), reduce ? SHOW_MS * 2 : SHOW_MS);
+    return () => window.clearTimeout(t);
+  }, [line, fade, reduce]);
+
   return (
-    <div className={`says ${className ?? ''}`} aria-live="polite">
+    <div className={`says ${fade ? 'says--fade' : ''} ${fade && !visible ? 'is-hidden' : ''} ${className ?? ''}`} style={style} aria-live="polite">
       <div className="says-who">NYRA ›</div>
       <div className="says-line">{line}</div>
     </div>

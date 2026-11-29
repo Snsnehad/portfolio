@@ -28,9 +28,9 @@ function fromHash(): ItemId | null {
 const Ctx = createContext<{ state: UiState; dispatch: Dispatch<UiAction> } | null>(null);
 
 export function UiProvider({ children }: { children: ReactNode }) {
-  // Desktop opens on Nyra's introduction; on phones nothing is open until tapped.
+  // Nothing is open on arrival (the hero leads); a #hash deep link opens that item.
   const [state, dispatch] = useReducer(reducer, undefined, () => ({
-    selected: fromHash() ?? (window.matchMedia(MOBILE_QUERY).matches ? null : 'about'),
+    selected: fromHash(),
     query: '',
   }));
 

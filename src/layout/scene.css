@@ -38,11 +38,6 @@
 .fine { margin: 10px 0 0; font-family: var(--font-mono); font-size: 11px; color: var(--color-ink-mute); }
 .p-bullets--lg { font-size: 15.5px; gap: 12px; }
 .cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
-.btn-solid { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 20px; background: var(--color-data); color: #05060F; font-weight: 600; text-decoration: none; }
-.btn-solid:hover { background: #9BEBFF; }
-.btn-line { display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 18px; border: 1px solid rgba(61, 217, 255, .5); color: #C8F4FF; text-decoration: none; font-size: 14px; }
-.btn-line:hover { background: rgba(61, 217, 255, .1); }
-.btn-line.is-pending { border-color: rgba(143, 162, 255, .3); color: #A9AFDC; }
 
 /* ── Project ──────────────────────────────────────────── */
 .proj-hero { position: relative; padding: 24px 0 8px; }
