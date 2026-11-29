@@ -113,7 +113,7 @@ export function MobileUniverse() {
       <header className="m-head">
         <div>
           <h1 className="m-name">Sneha <i>Dwivedi</i></h1>
-          <div className="kicker">BACKEND · AI SEARCH</div>
+          <div className="kicker"><span className="avail-dot" aria-hidden="true" />OPEN TO FREELANCE</div>
         </div>
         <Link to="/plain" className="m-plain" aria-label="Plain view: every section as text">
           <svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18"><path d="M2 4 H16 M2 9 H16 M2 14 H11" stroke="#8FA2FF" strokeWidth="1.4" fill="none" /></svg>

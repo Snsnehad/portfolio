@@ -1,9 +1,10 @@
 import { Link } from 'react-router';
+import { NOT_FOUND_META } from '../content';
 import { useDocumentMeta } from '../hooks/useDocumentMeta';
 import { SceneLayout } from '../layout/SceneLayout';
 
 export default function NotFoundPage() {
-  useDocumentMeta('Lost in space', 'This page does not exist.');
+  useDocumentMeta(NOT_FOUND_META);
   return (
     <SceneLayout say="That coordinate isn't in my index.">
       <header className="page-head">

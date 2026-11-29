@@ -78,6 +78,8 @@ export interface Project {
 export interface Profile {
   name: string;
   headline: string;
+  /** Short availability line shown on the site and used in search metadata */
+  availability: string;
   location: string;
   summary: string[];
   email: string | null;

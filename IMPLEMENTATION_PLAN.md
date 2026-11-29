@@ -69,7 +69,9 @@ Every task ends with: test it → check console → update this file → update 
 - [x] 5.1 Production build passes, bundle reviewed (pages are 1–2 KB lazy chunks)
 - [x] 5.0 `DEPLOYMENT.md`: GitHub → Vercel steps, `SITE_URL`, custom domain DNS, verification checklist, rollback
 - [x] 5.2 GitHub repo Snsnehad/portfolio (public) → Vercel import: live at https://portfolio-eight-sigma-bjky18n6cv.vercel.app (2026-11-29)
-- [ ] 5.3 Custom domain snsmile.in (GoDaddy): DNS not yet changed on 2026-11-29 (still GoDaddy parking). Steps in DEPLOYMENT.md §4
+- [x] 5.3 Custom domain live 2026-11-29: GoDaddy A @ → 216.198.79.1, CNAME www → 5fc416cacd53b715.vercel-dns-017.com.
+      HTTPS certs issued for www (04:56 UTC) and apex (~05:58 UTC). www serves all routes 200 with www canonicals.
+      Apex served 200 instead of Vercel's configured 308 at first check → host redirect to add in vercel.json
 - [~] 5.4 Live check on the vercel.app URL, 2026-11-29: all 9 routes 200 with their own titles; deep link + refresh OK;
       resume PDF, og.png, sitemap (snsmile.in URLs), robots, favicon served; Brotli on; HSTS on; desktop + phone render,
       0 console errors. Found: hashed /assets served with max-age=0 → long-cache header added in vercel.json.

@@ -30,7 +30,7 @@ function layout() {
 }
 
 export default function SkillsPage() {
-  useDocumentMeta('Skills map', 'Sneha Dwivedi’s skills as a map: retrieval core, service layer and infrastructure, each connected to its nearest neighbours.');
+  useDocumentMeta();
   const { hash } = useLocation();
   const navigate = useNavigate();
   const fromHash = hash.slice(1);

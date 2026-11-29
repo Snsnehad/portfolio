@@ -6,7 +6,7 @@ import { useDocumentMeta } from '../hooks/useDocumentMeta';
 import { SceneLayout } from '../layout/SceneLayout';
 
 export default function AboutPage() {
-  useDocumentMeta('About', profile.summary[0]);
+  useDocumentMeta();
   const now = roles[0];
   const e = profile.education;
   return (
@@ -27,6 +27,7 @@ export default function AboutPage() {
             <div><dt className="kicker">NOW</dt><dd>{now.title.replace(/ \(.*\)/, '')} at {now.org}</dd></div>
             <div><dt className="kicker">BUILDING SINCE</dt><dd>2024</dd></div>
             <div><dt className="kicker">FOCUS</dt><dd>Backend + AI search</dd></div>
+            <div><dt className="kicker">AVAILABILITY</dt><dd><Link to="/contact" viewTransition>{profile.availability}</Link></dd></div>
           </dl>
 
           <h2 id="education" className="p-sect">EDUCATION</h2>

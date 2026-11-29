@@ -5,7 +5,7 @@ import { useDocumentMeta } from '../hooks/useDocumentMeta';
 import { SceneLayout } from '../layout/SceneLayout';
 
 export default function ExperiencePage() {
-  useDocumentMeta('Experience', 'Four roles from 2024 to now: Yenta, Siara Technology, CV Dragon and ZA Charity Feed Foundation.');
+  useDocumentMeta();
   const journey = useMemo(() => [...roles].reverse(), []); // oldest → newest, left → right
   const skillsByRole = useMemo(() => {
     const m = new Map<RoleId, typeof skills>();

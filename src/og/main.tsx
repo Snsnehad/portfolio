@@ -27,7 +27,7 @@ function OgCard() {
         <Nyra crop="bust" />
       </div>
       <div style={{ position: 'absolute', left: 72, top: 92, width: 600 }}>
-        <div className="kicker" style={{ fontSize: 15 }}>INDEX 001 · {profile.location.toUpperCase()}</div>
+        <div className="kicker" style={{ fontSize: 15 }}><span className="avail-dot" />OPEN TO FREELANCE · {profile.location.toUpperCase()}</div>
         <div style={{ marginTop: 18, fontFamily: 'var(--font-serif)', fontSize: 108, lineHeight: 0.92, color: '#F3F4FF' }}>
           Sneha<br /><i style={{ color: '#C9BEFF' }}>Dwivedi</i>
         </div>

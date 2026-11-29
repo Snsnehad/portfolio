@@ -21,7 +21,7 @@ function ProjectScene({ id }: { id: keyof typeof projectById }) {
   const reduced = usePrefersReducedMotion();
   const [step, setStep] = useState(0);
   const [auto, setAuto] = useState(!reduced);
-  useDocumentMeta(p.title, `${p.title}: ${p.sub}. ${p.problem}`);
+  useDocumentMeta();
 
   // The packet walks the pipeline on its own until the visitor takes over.
   useEffect(() => {

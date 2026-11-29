@@ -3,6 +3,8 @@ import type { Profile } from './types';
 export const profile: Profile = {
   name: 'Sneha Dwivedi',
   headline: 'Backend Engineer — AI & Backend Systems',
+  // Confirmed by Sneha 2026-11-29: open to freelance work alongside her role.
+  availability: 'Available for freelance backend & AI projects',
   location: 'Noida, India',
   summary: [
     'Backend-focused Software Developer with experience building scalable APIs, production applications, and AI-powered backend systems using Python, FastAPI, Node.js, and TypeScript.',

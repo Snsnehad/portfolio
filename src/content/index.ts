@@ -10,6 +10,7 @@ export { roles, roleById } from './experience.ts';
 export { projects, projectById } from './projects.ts';
 export { skills, skillById } from './skills.ts';
 export { stations } from './stations.ts';
+export { routeMetas, metaFor, NOT_FOUND_META, type RouteMeta } from './seo.ts';
 
 const skillIds = new Set<string>(skills.map((s) => s.id));
 const projectIds = new Set<string>(projects.map((p) => p.id));

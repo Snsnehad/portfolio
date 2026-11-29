@@ -38,7 +38,7 @@ export function DesktopUniverse() {
 
 
         <header className="ident">
-          <div className="kicker">INDEX 001 · {profile.location.toUpperCase()}</div>
+          <div className="kicker"><span className="avail-dot" aria-hidden="true" />OPEN TO FREELANCE · {profile.location.toUpperCase()}</div>
           <h1 className="ident-name">Sneha <i>Dwivedi</i></h1>
           <p className="ident-role">{profile.headline}</p>
           <p className="ident-hint">Click anything that glows — or click her.</p>

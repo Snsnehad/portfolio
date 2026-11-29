@@ -8,5 +8,5 @@ export const stations: Record<StationId, { label: string; kicker: string; say: s
   resume: { label: 'Resume', kicker: 'RESUME · DATA CRYSTAL', say: 'The whole record, as a PDF.' },
   github: { label: 'GitHub', kicker: 'GITHUB · SATELLITE', say: 'GitHub satellite. The code lives here.' },
   linkedin: { label: 'LinkedIn', kicker: 'LINKEDIN · SATELLITE', say: 'LinkedIn satellite. The professional record.' },
-  contact: { label: 'Contact', kicker: 'CONTACT · BEACON', say: 'Beacon on. Sneha reads these.' },
+  contact: { label: 'Contact', kicker: 'CONTACT · BEACON', say: 'Beacon on. Sneha is taking freelance work.' },
 };

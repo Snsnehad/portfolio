@@ -8,7 +8,7 @@ import './plain.css';
  * no orbit. For screen readers, keyboard users, crawlers, printing, and anyone in a hurry.
  */
 export default function PlainPage() {
-  useDocumentMeta('Plain view', `${profile.name}: experience, projects, skills and education as plain text.`);
+  useDocumentMeta();
   const e = profile.education;
   return (
     <div className="plain">

@@ -14,23 +14,24 @@ export const projects: Project[] = [
       'Implemented document ingestion, chunking, and vector embedding workflows for retrieval-augmented generation (RAG).',
     ],
     // PENDING: name the LLM, embedding model and vector store once Sneha confirms them.
+    // Stack details from the medisuperbot_backend source, confirmed for the site by Sneha 2026-11-29.
     flow: [
-      { label: 'Medical PDFs', note: 'The source: medical PDF documents that people want to ask questions of.' },
-      { label: 'Ingest', note: 'A document ingestion workflow brings the PDFs into the system.' },
-      { label: 'Chunk', note: 'Documents are split into chunks so retrieval can return focused passages.' },
-      { label: 'Embed', note: 'Each chunk is turned into a vector embedding.' },
-      { label: 'Vector index', note: 'The embeddings are stored so they can be searched by similarity.' },
-      { label: 'Retrieve', note: 'For each question, the most relevant chunks are pulled back as context.' },
-      { label: 'LLM answer', note: 'An LLM answers from that context, served through FastAPI backend services.' },
+      { label: 'Medical PDFs', note: 'The source: medical PDF documents, uploaded through the FastAPI /upload_pdfs/ endpoint.' },
+      { label: 'Ingest · PyPDF', note: 'A document ingestion workflow reads each PDF with LangChain’s PyPDF loader.' },
+      { label: 'Chunk', note: 'Text is split into 500-character chunks with 100 characters of overlap, so retrieval returns focused passages.' },
+      { label: 'Embed · Gemini', note: 'Each chunk becomes a 3072-dimension vector with Google’s gemini-embedding-001 model.' },
+      { label: 'Pinecone index', note: 'Vectors are upserted into a serverless Pinecone index (cosine similarity) with the chunk text as metadata.' },
+      { label: 'Retrieve', note: 'For each question, the most similar chunks are pulled back from Pinecone as context.' },
+      { label: 'Llama 3.3 70B · Groq', note: 'Groq-hosted Llama 3.3 70B answers only from that context, and says so when the context isn’t enough. Served from FastAPI.' },
     ],
     skills: ['fastapi', 'rag', 'hybrid'],
-    meta: 'RAG · FastAPI · LLM',
+    meta: 'RAG · FastAPI · Pinecone · Groq',
     links: [
       { label: 'Live', url: 'https://medisuperbot-frontend-jz42.vercel.app/' },
       { label: 'GitHub · backend', url: 'https://github.com/Snsnehad/medisuperbot_backend' },
       { label: 'GitHub · frontend', url: 'https://github.com/Snsnehad/medisuperbot_frontend' },
     ],
-    keywords: ['rag', 'ai', 'llm', 'pdf', 'medical', 'chatbot', 'assistant', 'embeddings', 'vector', 'chunking'],
+    keywords: ['rag', 'ai', 'llm', 'pdf', 'medical', 'chatbot', 'assistant', 'embeddings', 'vector', 'chunking', 'pinecone', 'groq', 'llama', 'gemini', 'langchain'],
   },
   {
     id: 'ledgerface',

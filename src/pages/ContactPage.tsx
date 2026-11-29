@@ -5,7 +5,7 @@ import { useDocumentMeta } from '../hooks/useDocumentMeta';
 import { SceneLayout } from '../layout/SceneLayout';
 
 export default function ContactPage() {
-  useDocumentMeta('Contact', `Contact ${profile.name}: email, GitHub, LinkedIn and resume.`);
+  useDocumentMeta();
   const [copied, setCopied] = useState(false);
   const copy = async () => {
     if (!profile.email) return;
@@ -22,7 +22,7 @@ export default function ContactPage() {
   ];
 
   return (
-    <SceneLayout say={copied ? 'Copied. The beacon is yours.' : 'Beacon on. Sneha reads these.'} reactKey={copied ? 'copied' : 'idle'}>
+    <SceneLayout say={copied ? 'Copied. The beacon is yours.' : 'Beacon on. Sneha is taking freelance work.'} reactKey={copied ? 'copied' : 'idle'}>
       <div className="contact">
         <div className="beacon" aria-hidden="true">
           <span /><span /><span />
@@ -31,7 +31,9 @@ export default function ContactPage() {
         <div className="contact-text">
           <div className="kicker">CONTACT · BEACON</div>
           <h1 className="page-title">Say <i>hello</i></h1>
-          <p className="page-lede">Backend and AI engineering, based in {profile.location}.</p>
+          <p className="page-lede">
+            {profile.availability}: APIs and backend services, RAG and semantic search, MCP servers. Based in {profile.location}.
+          </p>
 
           <ul className="channels">
             <li className="channel">

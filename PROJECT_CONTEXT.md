@@ -126,6 +126,14 @@ All of these are marked in content as `PENDING` (`null` URL or `[needed]`); the 
 - Not yet tested: Firefox, Safari, real phones, OS-level reduced motion, 1920 width.
 - Old resolved notes: Motion removed (bundle now 81 KB gzipped main JS); mobile sheet focus trap done.
 
+## SEO (2026-11-29)
+
+Sneha is open to freelance work (confirmed). Page titles/descriptions live in `src/content/seo.ts` (single source for
+static HTML and in-app titles). Build prerenders each page's text into #root (`scripts/prerender.ts`), emits JSON-LD
+Person + ProfessionalService + WebSite + SoftwareSourceCode. Sneha's manual steps (Search Console, profile links) are in `SEO.md`.
+MediSuperBot's stack (Groq Llama 3.3 70B, Gemini embeddings, Pinecone, PyPDF, 500/100 chunks) comes from the
+medisuperbot_backend source; Sneha approved showing it.
+
 ## Live
 
 - Vercel: https://portfolio-eight-sigma-bjky18n6cv.vercel.app (auto-deploys on push to `main` of Snsnehad/portfolio)
