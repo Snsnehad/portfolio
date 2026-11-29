@@ -125,6 +125,11 @@ All of these are marked in content as `PENDING` (`null` URL or `[needed]`); the 
 - Not yet tested: Firefox, Safari, real phones, OS-level reduced motion, 1920 width.
 - Old resolved notes: Motion removed (bundle now 81 KB gzipped main JS); mobile sheet focus trap done.
 
+## Live
+
+- Vercel: https://portfolio-eight-sigma-bjky18n6cv.vercel.app (auto-deploys on push to `main` of Snsnehad/portfolio)
+- Domain: https://snsmile.in, pending GoDaddy DNS change (DEPLOYMENT.md §4)
+
 ## Current status
 
 Phase 3 (except 3.10 final art) and most of Phase 4 complete. Lighthouse 95+ in every category on all tested routes,
@@ -132,6 +137,8 @@ axe-core 0 violations, build passes. `DEPLOYMENT.md` written. Nothing committed 
 
 ## Next task to execute
 
-1. Sneha supplies pending facts (links, email, project internals) → update `src/content/` → `npm run og`.
-2. **5.2** Commit, push to a GitHub repo Sneha creates, import into Vercel (Sneha signs in), then **5.4** verify live.
-3. Remaining QA: Firefox/Safari, real phone, reduced-motion with OS setting, 768/1280/1920.
+Deployed to Vercel and verified on the vercel.app URL (see plan 5.4).
+
+1. Sneha changes GoDaddy DNS for snsmile.in and adds the domain in Vercel → re-check DNS → repeat the live checklist on https://snsmile.in.
+2. Remaining QA: Firefox/Safari, real phone, reduced-motion with OS setting, 1920.
+3. Optional: final illustrated Nyra art; resume PDF without phone number; check mern-chatweb.onrender.com.
