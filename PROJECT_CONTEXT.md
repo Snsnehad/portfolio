@@ -39,7 +39,12 @@ React 18 · TypeScript 7 · Vite 8 · Tailwind CSS v4 · React Router 7 · lucid
 self-hosted fonts via @fontsource (latin subset) · Vercel hosting. No React Query, no Zustand, no animation library
 (all motion is CSS). Dev-only: axe-core (accessibility audits), @types/node.
 
-Environment: `SITE_URL` (build-time only, see `.env.example`); falls back to Vercel's production URL.
+Environment: `SITE_URL` (build-time only). Set to `https://snsmile.in` in committed `.env.production`;
+a Vercel env var overrides it; with neither, falls back to Vercel's production URL.
+
+Domain: **snsmile.in**, registered at GoDaddy (nameservers stay GoDaddy). Canonical = apex; `www` redirects to apex.
+On 2026-11-29 DNS still pointed at GoDaddy parking (A 15.197.148.33 + 3.33.130.190; www CNAME snsmile.in).
+DNS changes needed are in DEPLOYMENT.md §4.
 
 ## Folder structure (target)
 

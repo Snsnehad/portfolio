@@ -29,25 +29,46 @@ git push -u origin main
    - Build command: `npm run build`
    - Output directory: `dist`
    - Install command: `npm install`
-4. **Environment variables** (Settings → Environment Variables), optional:
-   - `SITE_URL` = your final public URL, no trailing slash (e.g. `https://snehadwivedi.dev`).
-   - If you skip it, the build uses Vercel's production URL (`VERCEL_PROJECT_PRODUCTION_URL`) automatically.
-   - It's only used at build time for canonical URLs, social-preview tags and `sitemap.xml`. It is never sent to the browser.
+4. **Environment variables:** none needed. `SITE_URL=https://snsmile.in` is committed in `.env.production`
+   (build-time only: canonical URLs, social-preview tags, `sitemap.xml`; never sent to the browser).
+   To override it, set `SITE_URL` in Vercel → Settings → Environment Variables.
 5. **Deploy.** Every push to `main` redeploys; pull requests get preview URLs.
 
 `vercel.json` already rewrites unknown paths to `index.html`, so deep links like `/projects/medisuperbot` work.
 Each route also has its own pre-built HTML file (with its own title and social tags), which Vercel serves first.
 
-## 4. Custom domain (optional)
+## 4. Custom domain: snsmile.in (GoDaddy)
 
-1. Buy a domain from any registrar (e.g. Namecheap, Cloudflare Registrar, Porkbun). `.dev` and `.me` are common for portfolios.
-2. Vercel → Project → **Settings → Domains → Add** your domain.
-3. At your registrar, add the DNS records Vercel shows. Typically:
-   - Apex (`example.com`): **A** record → `76.76.21.21`
-   - `www`: **CNAME** → `cname.vercel-dns.com`
-   (Always use the exact values Vercel displays; they can change.)
-4. Wait for DNS to propagate (minutes to a few hours). Vercel issues HTTPS automatically.
-5. Set `SITE_URL` to the new domain and **redeploy** so canonical URLs and the sitemap use it.
+The domain stays registered at GoDaddy and keeps GoDaddy's nameservers (`ns33/ns34.domaincontrol.com`).
+Only the DNS records change. `SITE_URL=https://snsmile.in` is already set in `.env.production`.
+
+**In Vercel** (Project → Settings → Domains):
+1. Add `snsmile.in`.
+2. Add `www.snsmile.in` and choose **Redirect to `snsmile.in`** (one canonical address).
+3. Note the exact records Vercel shows. Use those values if they differ from the ones below.
+
+**In GoDaddy** (My Products → snsmile.in → DNS → Manage DNS). State on 2026-11-29:
+
+| Type | Name | Current value | Change to |
+|---|---|---|---|
+| A | `@` | `15.197.148.33` (GoDaddy parking) | `76.76.21.21` (or Vercel's value) |
+| A | `@` | `3.33.130.190` (GoDaddy parking) | **delete** |
+| CNAME | `www` | `snsmile.in` | `cname.vercel-dns.com` (or Vercel's value) |
+
+Also:
+- If **Forwarding** is on for the domain (Domain settings → Forwarding), remove it; it overrides the records.
+- Don't touch MX/TXT records if you use the domain for email.
+- Leave TTL at the default (1 hour). Changes usually show within minutes.
+
+**Then:** Vercel's Domains page turns green and issues HTTPS automatically. Redeploy once (Deployments → ⋯ → Redeploy)
+so the build picks up the domain. Check with:
+
+```powershell
+Resolve-DnsName snsmile.in -Server 8.8.8.8
+Resolve-DnsName www.snsmile.in -Server 8.8.8.8
+```
+
+`snsmile.in` should return only Vercel's IP, and `www` should be a CNAME to Vercel.
 
 ## 5. After deploying: verify (don't skip)
 
