@@ -134,85 +134,100 @@ export default function SkillsPage() {
     'aria-pressed': selected === k,
   });
 
+  const detail = model && (
+    <ItemPanel model={model} headingId="ev-detail-title" onPick={onChip} />
+  );
+
   return (
     <SceneLayout say={say} reactKey={selected ?? 'skills'}>
-      <header className="page-head">
+      <header className="page-head ev-head">
         <div className="kicker">SKILLS · EACH ONE BACKED BY WHERE I USED IT</div>
         <h1 className="page-title">Skills, <i>with evidence</i></h1>
-        <p className="page-lede">Every line is a place I used the skill. Pick a skill to see the jobs and projects behind it, or pick a job or project to see what it took.</p>
+        <p className="page-lede">Each line is a place I used the skill. Pick a skill, job or project.</p>
       </header>
 
-      <div ref={graph} className="ev" onMouseLeave={() => setHover(null)}>
-        {wide && (
-          <svg className="ev-lines" width={size.w} height={size.h} aria-hidden="true">
-            {paths.map((p) => {
-              const on = !!active && (active === `skill:${p.skill}` || active === p.target);
-              return <path key={p.key} d={p.d} className={on ? 'is-on' : lit ? 'is-far' : ''} />;
-            })}
-          </svg>
-        )}
+      <div className="ev-wrap">
+        <div ref={graph} className="ev" onMouseLeave={() => setHover(null)}>
+          {wide && (
+            <svg className="ev-lines" width={size.w} height={size.h} aria-hidden="true">
+              {paths.map((p) => {
+                const on = !!active && (active === `skill:${p.skill}` || active === p.target);
+                return <path key={p.key} d={p.d} className={on ? 'is-on' : lit ? 'is-far' : ''} />;
+              })}
+            </svg>
+          )}
 
-        <div className="ev-col ev-skills">
-          {(['core', 'service', 'infra'] as Ring[]).map((ring) => (
-            <section key={ring} aria-labelledby={`ev-${ring}`}>
-              <h2 id={`ev-${ring}`} className="ev-group">{RING_NAME[ring]}</h2>
-              <ul>
-                {skills.filter((s) => s.ring === ring).map((s) => (
-                  <li key={s.id} data-node={`skill:${s.id}`}>
-                    <button type="button" className={`ev-node ev-node--skill ${cls(`skill:${s.id}`)}`} {...nodeEvents(`skill:${s.id}`)}>
-                      <span className="ev-name">{s.title}</span>
-                      {!wide && <span className="ev-used">{usedAt(s.id).join(' · ')}</span>}
-                      <span className="ev-anchor" aria-hidden="true" />
-                    </button>
-                  </li>
-                ))}
-              </ul>
-            </section>
-          ))}
+          <div className="ev-col ev-skills">
+            {(['core', 'service', 'infra'] as Ring[]).map((ring) => (
+              <section key={ring} aria-labelledby={`ev-${ring}`}>
+                <h2 id={`ev-${ring}`} className="ev-group">{RING_NAME[ring]}</h2>
+                <ul>
+                  {skills.filter((s) => s.ring === ring).map((s) => (
+                    <li key={s.id} data-node={`skill:${s.id}`}>
+                      <button type="button" className={`ev-node ev-node--skill ${cls(`skill:${s.id}`)}`} {...nodeEvents(`skill:${s.id}`)}>
+                        <span className="ev-name">{s.title}</span>
+                        {!wide && <span className="ev-used">{usedAt(s.id).join(' · ')}</span>}
+                        <span className="ev-anchor" aria-hidden="true" />
+                      </button>
+                      {/* Phones: details open right under the tapped skill instead of at the page bottom. */}
+                      {!wide && selected === `skill:${s.id}` && <div className="detail-frame ev-inline">{detail}</div>}
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            ))}
+          </div>
+
+          {wide && (
+            <div className="ev-col ev-targets">
+              <section aria-labelledby="ev-roles">
+                <h2 id="ev-roles" className="ev-group">Jobs</h2>
+                <ul>
+                  {roles.map((r) => (
+                    <li key={r.id} data-node={`role:${r.id}`}>
+                      <button type="button" className={`ev-node ev-node--target ${cls(`role:${r.id}`)}`} {...nodeEvents(`role:${r.id}`)}>
+                        <span className="ev-anchor" aria-hidden="true" />
+                        <span className="ev-name">{r.org}</span>
+                        <span className="ev-used">{skillsOf(`role:${r.id}`).length} skills</span>
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+              <section aria-labelledby="ev-projects">
+                <h2 id="ev-projects" className="ev-group">Projects</h2>
+                <ul>
+                  {projects.map((p) => (
+                    <li key={p.id} data-node={`project:${p.id}`}>
+                      <button type="button" className={`ev-node ev-node--target ${cls(`project:${p.id}`)}`} {...nodeEvents(`project:${p.id}`)}>
+                        <span className="ev-anchor" aria-hidden="true" />
+                        <span className="ev-name">{p.title}</span>
+                        <span className="ev-used">{skillsOf(`project:${p.id}`).length} skills</span>
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            </div>
+          )}
         </div>
 
+        {/* Desktop: details sit beside the graph and stay in view, so a click never means scrolling. */}
         {wide && (
-          <div className="ev-col ev-targets">
-            <section aria-labelledby="ev-roles">
-              <h2 id="ev-roles" className="ev-group">Jobs</h2>
-              <ul>
-                {roles.map((r) => (
-                  <li key={r.id} data-node={`role:${r.id}`}>
-                    <button type="button" className={`ev-node ev-node--target ${cls(`role:${r.id}`)}`} {...nodeEvents(`role:${r.id}`)}>
-                      <span className="ev-anchor" aria-hidden="true" />
-                      <span className="ev-name">{r.org}</span>
-                      <span className="ev-used">{r.period.replace('Present', 'now')} · {skillsOf(`role:${r.id}`).length} skills</span>
-                    </button>
-                  </li>
-                ))}
-              </ul>
-            </section>
-            <section aria-labelledby="ev-projects">
-              <h2 id="ev-projects" className="ev-group">Projects</h2>
-              <ul>
-                {projects.map((p) => (
-                  <li key={p.id} data-node={`project:${p.id}`}>
-                    <button type="button" className={`ev-node ev-node--target ${cls(`project:${p.id}`)}`} {...nodeEvents(`project:${p.id}`)}>
-                      <span className="ev-anchor" aria-hidden="true" />
-                      <span className="ev-name">{p.title}</span>
-                      <span className="ev-used">{p.sub} · {skillsOf(`project:${p.id}`).length} skills</span>
-                    </button>
-                  </li>
-                ))}
-              </ul>
-            </section>
-          </div>
+          <aside className="detail-frame ev-side" aria-label="Selected item" aria-live="polite">
+            {detail ?? (
+              <div className="ev-empty">
+                <div className="kicker">HOW TO READ THIS</div>
+                <p className="p-text">Skills are on the left, the jobs and projects where I used them on the right.</p>
+                <p className="p-text">Hover to trace the lines; click to see the details here.</p>
+              </div>
+            )}
+          </aside>
         )}
       </div>
 
-      {model && (
-        <aside className="detail-frame ev-detail" aria-label="Selected item">
-          <ItemPanel model={model} headingId="ev-detail-title" onPick={onChip} />
-        </aside>
-      )}
-
-      <section className="index" aria-labelledby="index-h">
-        <h2 id="index-h" className="p-sect">FULL INDEX · AS LISTED ON THE RESUME</h2>
+      <details className="index">
+        <summary className="p-sect">Show the full skill list from my résumé</summary>
         <dl className="index-grid">
           {profile.skillGroups.map((g) => (
             <div key={g.label} className="index-group">
@@ -222,7 +237,7 @@ export default function SkillsPage() {
           ))}
         </dl>
         <p className="fine">Projects: {projects.map((p, i) => (<span key={p.id}>{i > 0 && ' · '}<Link to={`/projects/${p.id}`} viewTransition>{p.title}</Link></span>))}</p>
-      </section>
+      </details>
     </SceneLayout>
   );
 }
