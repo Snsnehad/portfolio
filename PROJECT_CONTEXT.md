@@ -131,7 +131,8 @@ All of these are marked in content as `PENDING` (`null` URL or `[needed]`); the 
 Sneha is open to freelance work (confirmed). Page titles/descriptions live in `src/content/seo.ts` (single source for
 static HTML and in-app titles). Build prerenders each page's text into #root (`scripts/prerender.ts`), emits JSON-LD
 Person + ProfessionalService + WebSite + SoftwareSourceCode. Sneha's manual steps (Search Console, profile links) are in `SEO.md`.
-MediSuperBot's stack (Groq Llama 3.3 70B, Gemini embeddings, Pinecone, PyPDF, 500/100 chunks) comes from the
+MediSuperBot's stack (Groq GPT-OSS 120B since 2026-11-29, previously Llama 3.3 70B which Groq retired for free keys on
+2026-08-16; Gemini embeddings, Pinecone, PyPDF, 500/100 chunks) comes from the
 medisuperbot_backend source; Sneha approved showing it.
 
 ## Live

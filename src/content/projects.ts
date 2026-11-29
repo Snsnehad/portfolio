@@ -22,7 +22,7 @@ export const projects: Project[] = [
       { label: 'Embed · Gemini', note: 'Each chunk becomes a 3072-dimension vector with Google’s gemini-embedding-001 model.' },
       { label: 'Pinecone index', note: 'Vectors are upserted into a serverless Pinecone index (cosine similarity) with the chunk text as metadata.' },
       { label: 'Retrieve', note: 'For each question, the most similar chunks are pulled back from Pinecone as context.' },
-      { label: 'Llama 3.3 70B · Groq', note: 'Groq-hosted Llama 3.3 70B answers only from that context, and says so when the context isn’t enough. Served from FastAPI.' },
+      { label: 'GPT-OSS 120B · Groq', note: 'Groq-hosted GPT-OSS 120B answers only from that context, and says so when the context isn’t enough. Served from FastAPI; the model is a setting, so it moved off the retired Llama 3.3 70B without code changes.' },
     ],
     skills: ['fastapi', 'rag', 'hybrid'],
     meta: 'RAG · FastAPI · Pinecone · Groq',
@@ -31,7 +31,7 @@ export const projects: Project[] = [
       { label: 'GitHub · backend', url: 'https://github.com/Snsnehad/medisuperbot_backend' },
       { label: 'GitHub · frontend', url: 'https://github.com/Snsnehad/medisuperbot_frontend' },
     ],
-    keywords: ['rag', 'ai', 'llm', 'pdf', 'medical', 'chatbot', 'assistant', 'embeddings', 'vector', 'chunking', 'pinecone', 'groq', 'llama', 'gemini', 'langchain'],
+    keywords: ['rag', 'ai', 'llm', 'pdf', 'medical', 'chatbot', 'assistant', 'embeddings', 'vector', 'chunking', 'pinecone', 'groq', 'gpt-oss', 'gemini', 'langchain'],
   },
   {
     id: 'ledgerface',
