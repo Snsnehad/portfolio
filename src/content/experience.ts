@@ -11,6 +11,11 @@ export const roles: Role[] = [
     startYear: 2026,
     // Highlights show both halves of the role: backend APIs and AI search.
     highlights: [0, 2],
+    // Sneha asked 2026-12-03 to link the product and the partner dashboard (bare yentaknows.com does not resolve; www does).
+    links: [
+      { label: 'yentaknows.com', url: 'https://www.yentaknows.com' },
+      { label: 'Partner dashboard', url: 'https://partners.yentaknows.ai' },
+    ],
     bullets: [
       // Added 2026-11-29: Sneha confirmed she builds the platform's backend APIs as well as the AI work.
       'Building backend APIs and services with Python, FastAPI, and PostgreSQL alongside the AI search systems.',

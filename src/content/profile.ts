@@ -25,6 +25,18 @@ export const profile: Profile = {
     cgpa: null, // Resume says 7.33; hidden until Sneha decides
   },
   indexOnlySkills: ['Redis', 'Next.js', 'ShadCN', 'Insomnia', 'Cursor'],
+  // Freelance offer, built only from work on the résumé (2026-12-03 redesign).
+  services: [
+    { id: 'api', title: 'Backend APIs', body: 'REST APIs in FastAPI or Node, JWT and role-based access, PostgreSQL or MongoDB modelled properly.' },
+    { id: 'search', title: 'AI search & RAG', body: 'Semantic and hybrid search, embeddings, vector databases, and LLM answers grounded in your documents.' },
+    { id: 'ship', title: 'Ship & speed up', body: 'Docker and AWS deploys, Cloudflare protection, and slow queries made fast.' },
+  ],
+  // Numbers straight from the résumé; nothing estimated.
+  proof: [
+    { value: '40%', label: 'faster database queries', where: 'ZA Charity Feed Foundation' },
+    { value: '25%', label: 'better API efficiency', where: 'CV Dragon' },
+    { value: '500+', label: 'users on a hotel module I built', where: 'CV Dragon' },
+  ],
   skillGroups: [
     { label: 'Languages', items: ['Python', 'JavaScript', 'TypeScript', 'SQL', 'HTML', 'CSS'] },
     { label: 'Backend', items: ['FastAPI', 'Node.js', 'Express.js', 'REST APIs', 'Socket.IO', 'JWT', 'MCP'] },

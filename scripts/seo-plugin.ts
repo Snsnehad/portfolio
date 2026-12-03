@@ -114,9 +114,9 @@ export function seoPlugin(env: Record<string, string | undefined>): Plugin {
     transformIndexHtml: {
       order: 'post',
       handler(html, ctx) {
-        // Preload the fonts the first screen paints with (headline serif + body sans), latin subset.
+        // Preload the fonts the first screen paints with (Bricolage Grotesque, variable weight), latin subset.
         const fonts = Object.keys(ctx.bundle ?? {}).filter((f) =>
-          /(instrument-serif-latin-400-(normal|italic)|hanken-grotesk-latin-400-normal)-[\w-]+\.woff2$/.test(f),
+          /bricolage-grotesque-latin-wght-normal-[\w-]+\.woff2$/.test(f),
         );
         const preloads = fonts.map((f) => `<link rel="preload" href="/${f}" as="font" type="font/woff2" crossorigin />`).join('\n    ');
         const withHead = html

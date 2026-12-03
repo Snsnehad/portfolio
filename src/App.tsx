@@ -1,6 +1,5 @@
 import { lazy, Suspense } from 'react';
 import { BrowserRouter, Route, Routes } from 'react-router';
-import { Starfield } from './features/universe/Starfield';
 import HomePage from './pages/HomePage';
 
 // Every page but the universe loads on demand.
@@ -15,7 +14,6 @@ const PlainPage = lazy(() => import('./pages/PlainPage'));
 export default function App() {
   return (
     <BrowserRouter>
-      <Starfield />
       <div className="app">
         <Suspense fallback={<div className="route-loading" aria-live="polite">Loading…</div>}>
           <Routes>

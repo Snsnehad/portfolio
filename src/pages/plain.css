@@ -1,17 +1,17 @@
 .plain { max-width: 760px; margin: 0 auto; padding: 24px 20px 80px; background: var(--color-void); color: var(--color-ink); line-height: 1.6; }
-.plain-top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; padding-bottom: 16px; border-bottom: 1px solid rgba(154, 145, 131, .35); }
+.plain-top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; padding-bottom: 16px; border-bottom: 1px solid rgba(157, 184, 177, .35); }
 .plain a { color: var(--color-data); }
-.plain a:hover { color: #F5BE68; }
-.plain h1 { margin: 32px 0 0; font-family: var(--font-serif); font-weight: 400; font-size: 48px; line-height: 1; color: #F3EDE2; }
-.plain h2 { margin: 40px 0 12px; padding-bottom: 6px; border-bottom: 1px solid rgba(154, 145, 131, .3); font-family: var(--font-mono); font-weight: 500; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--color-ink-mute); }
-.plain h3 { margin: 24px 0 4px; font-size: 17px; color: #EEE7DB; }
+.plain a:hover { color: #FFA48E; }
+.plain h1 { margin: 32px 0 0; font-family: var(--font-serif); font-weight: 780; letter-spacing: -.03em; font-size: 48px; line-height: 1; color: #EAF2EE; }
+.plain h2 { margin: 40px 0 12px; padding-bottom: 6px; border-bottom: 1px solid rgba(157, 184, 177, .3); font-family: var(--font-mono); font-weight: 500; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--color-ink-mute); }
+.plain h3 { margin: 24px 0 4px; font-size: 17px; color: #EAF2EE; }
 .plain p, .plain li, .plain dd { color: var(--color-ink-soft); font-size: 15.5px; }
 .plain-lede { color: var(--color-data) !important; font-family: var(--font-mono); font-size: 13px !important; }
 .plain-meta { margin: 4px 0; font-family: var(--font-mono); font-size: 12.5px !important; color: var(--color-ink-mute) !important; }
 .plain ul { padding-left: 20px; }
 .plain dl { margin: 0; }
 .plain dl > div { margin-bottom: 10px; }
-.plain dt { font-weight: 600; color: #EEE7DB; }
+.plain dt { font-weight: 600; color: #EAF2EE; }
 .plain dd { margin: 0; }
 @media print {
   .plain { background: #fff; color: #000; }

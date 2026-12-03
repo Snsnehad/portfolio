@@ -56,34 +56,6 @@ export const projects: Project[] = [
     links: [{ label: 'Live', url: 'https://ledgerface.com' }],
     keywords: ['multi-role', 'commercial', 'platform', 'jwt', 'rbac', 'tax', 'orders', 'mongodb', 'mern', 'dashboards'],
   },
-  {
-    id: 'messaging',
-    order: 3,
-    title: 'Real-time Messaging',
-    sub: 'Chat application',
-    say: 'Messaging app. Two points, one live line between them.',
-    problem: 'A real-time messaging application with JWT-based authentication.',
-    built: [
-      'Built a real-time messaging application using Socket.IO with JWT-based authentication.',
-      'Implemented real-time event handling and client-side state management using Zustand.',
-      'Optimized application performance and achieved a Lighthouse score of approximately 95.',
-    ],
-    // PENDING: server and database stack once Sneha confirms.
-    flow: [
-      { label: 'Client · Zustand', note: 'Client-side state is managed with Zustand.' },
-      { label: 'JWT auth', note: 'Users authenticate with JWT before they can message.' },
-      { label: 'Socket.IO events', note: 'Messages travel as real-time Socket.IO events.' },
-      { label: 'Other clients', note: 'Events reach the other connected clients in real time.' },
-    ],
-    skills: ['socket', 'auth', 'react'],
-    meta: 'Socket.IO · JWT · Zustand',
-    links: [
-      // Hosted on Render's free tier: did not respond within 150s on 2026-11-29 (asleep or suspended).
-      { label: 'Live', url: 'https://mern-chatweb.onrender.com' },
-      { label: 'GitHub', url: 'https://github.com/Snsnehad/Mern-ChatWeb' },
-    ],
-    keywords: ['realtime', 'real-time', 'chat', 'messaging', 'socket.io', 'websocket', 'jwt', 'zustand', 'lighthouse'],
-  },
 ];
 
 export const projectById = Object.fromEntries(projects.map((p) => [p.id, p])) as Record<ProjectId, Project>;

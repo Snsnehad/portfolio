@@ -2,6 +2,7 @@ import { ArrowUpRight, Check, Copy, Download } from 'lucide-react';
 import { useState } from 'react';
 import { profile } from '../content';
 import { useDocumentMeta } from '../hooks/useDocumentMeta';
+import { Avatar } from '../features/character/Avatar';
 import { SceneLayout } from '../layout/SceneLayout';
 
 export default function ContactPage() {
@@ -22,14 +23,14 @@ export default function ContactPage() {
   ];
 
   return (
-    <SceneLayout say={copied ? 'Copied. The beacon is yours.' : "Beacon on. I'm taking freelance work."} reactKey={copied ? 'copied' : 'idle'}>
+    <SceneLayout say={copied ? "Copied. I'll look out for your email." : "I'm taking freelance work. Tell me what you're building."} reactKey={copied ? 'copied' : 'idle'}>
       <div className="contact">
         <div className="beacon" aria-hidden="true">
           <span /><span /><span />
-          <i />
+          <div className="beacon-avatar"><Avatar crop="bust" reactKey={copied ? 'copied' : 'idle'} /></div>
         </div>
         <div className="contact-text">
-          <div className="kicker">CONTACT · BEACON</div>
+          <div className="kicker">CONTACT · FREELANCE</div>
           <h1 className="page-title">Say <i>hello</i></h1>
           <p className="page-lede">
             {profile.availability}: APIs and backend services, RAG and semantic search, MCP servers. Based in {profile.location}.

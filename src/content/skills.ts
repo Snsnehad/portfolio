@@ -82,29 +82,27 @@ export const skills: Skill[] = [
   },
   {
     id: 'socket', ring: 'service', label: 'Socket.IO', title: 'Socket.IO', sub: 'Real-time',
-    say: 'Socket.IO selected. Real-time work, two places.',
-    body: 'Real-time communication at ZA Charity Feed Foundation alongside Firebase Cloud Messaging notifications, and the event layer of my real-time messaging app.',
+    say: 'Socket.IO selected. Real-time updates at ZA Charity Feed.',
+    body: 'Real-time communication at ZA Charity Feed Foundation alongside Firebase Cloud Messaging notifications.',
     usedIn: [
       { ref: { kind: 'role', id: 'za' }, note: 'Socket.IO + Firebase Cloud Messaging for real-time updates and notifications.' },
-      { ref: { kind: 'project', id: 'messaging' } },
     ],
-    neighbours: ['auth', 'node', 'react'], projects: ['messaging'],
+    neighbours: ['auth', 'node', 'react'], projects: [],
     keywords: ['socket.io', 'socket', 'realtime', 'real-time', 'websocket', 'events', 'chat', 'notifications', 'fcm', 'firebase'],
   },
   {
     id: 'auth', ring: 'service', label: 'JWT · RBAC', title: 'JWT · RBAC', sub: 'Authentication & authorization',
     say: 'Auth selected. I have used it in every job so far.',
     // Sneha confirmed 2026-11-29 that she has used JWT + RBAC in every role.
-    body: 'JWT authentication and role-based access control in every job so far: multi-role auth at Siara Technology, Buyer, Seller, Vendor and Admin access on LedgerFace, and secured APIs at Yenta, CV Dragon and ZA Charity Feed Foundation, plus JWT auth in my messaging app.',
+    body: 'JWT authentication and role-based access control in every job so far: multi-role auth at Siara Technology, Buyer, Seller, Vendor and Admin access on LedgerFace, and secured APIs at Yenta, CV Dragon and ZA Charity Feed Foundation.',
     usedIn: [
       { ref: { kind: 'role', id: 'yenta' } },
       { ref: { kind: 'role', id: 'siara' }, note: 'Multi-role authentication and authorization.' },
       { ref: { kind: 'role', id: 'cvdragon' } },
       { ref: { kind: 'role', id: 'za' } },
       { ref: { kind: 'project', id: 'ledgerface' }, note: 'Buyer · Seller · Vendor · Admin.' },
-      { ref: { kind: 'project', id: 'messaging' } },
     ],
-    neighbours: ['node', 'mongo', 'socket'], projects: ['ledgerface', 'messaging'],
+    neighbours: ['node', 'mongo', 'socket'], projects: ['ledgerface'],
     keywords: ['jwt', 'rbac', 'auth', 'authentication', 'authorization', 'roles', 'security'],
   },
   // ── Infrastructure ──────────────────────────────────────────────
@@ -135,12 +133,11 @@ export const skills: Skill[] = [
   {
     id: 'react', ring: 'infra', label: 'React', title: 'React', sub: 'React · Tailwind · ShadCN · Zustand',
     say: 'React selected. The far orbit: I can ship the front end too.',
-    body: 'Reusable React components and frontend modules at CV Dragon, including a Hotel Management module supporting 500+ users; React, Tailwind CSS, ShadCN and Zustand integrations at Siara Technology; Zustand state in the messaging app.',
+    body: 'Reusable React components and frontend modules at CV Dragon, including a Hotel Management module supporting 500+ users; React, Tailwind CSS, ShadCN and Zustand integrations at Siara Technology.',
     usedIn: [
       { ref: { kind: 'role', id: 'cvdragon' } }, { ref: { kind: 'role', id: 'siara' } },
-      { ref: { kind: 'project', id: 'messaging' } },
     ],
-    neighbours: ['node', 'socket', 'auth'], projects: ['messaging'],
+    neighbours: ['node', 'socket', 'auth'], projects: [],
     keywords: ['react', 'frontend', 'tailwind', 'shadcn', 'zustand', 'javascript', 'ui'],
   },
 ];

@@ -39,6 +39,13 @@ function RoleEntry({ role, current }: { role: Role; current: boolean }) {
       <div className="xp-body">
         <h2 className="xp-org">{role.org}</h2>
         <p className="xp-title">{role.title}</p>
+        {role.links && role.links.length > 0 && (
+          <p className="xp-links">
+            {role.links.filter((l) => l.url).map((l) => (
+              <a key={l.label} href={l.url ?? undefined} target="_blank" rel="noreferrer">{l.label} <ArrowUpRight size={13} aria-hidden="true" /></a>
+            ))}
+          </p>
+        )}
         <ul className="xp-points">
           {top.map((b) => <li key={b}>{b}</li>)}
         </ul>

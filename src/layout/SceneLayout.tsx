@@ -1,4 +1,3 @@
-import { ArrowLeft } from 'lucide-react';
 import { useEffect, type ReactNode } from 'react';
 import { Link, NavLink, useLocation } from 'react-router';
 import { profile, projects } from '../content';
@@ -33,9 +32,8 @@ export function SceneLayout({ say, reactKey, children, hideCompanion = false }: 
     <div className="scene">
       <a href="#scene-main" className="skip">Skip to content</a>
       <header className="scene-head">
-        <Link to="/" viewTransition className="scene-home">
-          <ArrowLeft size={16} strokeWidth={1.6} aria-hidden="true" />
-          <span>Universe</span>
+        <Link to="/" viewTransition className="scene-home" aria-label="Sneha Dwivedi, home">
+          sneha<span aria-hidden="true">/</span>dwivedi
         </Link>
 
         <div className={`companion ${hideCompanion ? 'companion--quiet' : ''}`} aria-live="polite">

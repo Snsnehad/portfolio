@@ -165,3 +165,12 @@ Deployed to Vercel and verified on the vercel.app URL (see plan 5.4).
 - **Skills**: evidence graph. Lines join each skill to the jobs/projects where it was used (`usedIn` + project skills).
 - **Copy**: summary rewritten around evidence; first-person voice; American spelling; Yenta covers APIs + AI;
   JWT/RBAC used in every job (Sneha confirmed).
+
+## Design update (2026-12-03): Midnight Teal & Coral bento
+
+Sneha picked direction 4 of the round-2 design canvas.
+- Palette: midnight #0A1F22, tile #10302F / #143B39, foam #EAF2EE, sage #9DB8B1, coral #FF7A5C (hover #FFA48E), mint #BFE8DA. Token names in `@theme` kept (`--color-data` = coral, `--color-violet` = sage).
+- Type: Bricolage Grotesque (variable; display weight ~780–800, tight tracking) + JetBrains Mono for labels. Instrument Serif, Hanken Grotesk and IBM Plex were removed.
+- Home is now `src/features/home/BentoHome.tsx` + `bento.css`: one responsive bento page (pitch + search, avatar tile, speech tile, résumé numbers, services, live work). The orbit universe, starfield and detail panel were removed; search hits navigate to the page that holds them.
+- The avatar is tinted to match (cyan → coral, violet glow → teal) and talks more: click her (or "Tell me more") for résumé facts in order; she also sits by the services and on Contact.
+- Content: the Real-time Messaging project was removed (its Render site was down). Yenta links to www.yentaknows.com and partners.yentaknows.ai (the bare yentaknows.com does not resolve). Profile gained `services` and `proof` (résumé numbers only).

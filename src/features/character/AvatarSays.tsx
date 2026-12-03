@@ -37,7 +37,7 @@ export function useAvatarLine(): string {
   if (selected) return panelModel(selected).say;
   return first
     ? `${timeGreeting()}, and welcome! Thanks for stopping by. I'm Sneha, a backend engineer. Have a look around, or click me.`
-    : 'Welcome back. Click a glowing skill, or me.';
+    : "Welcome back. Click me and I'll tell you more.";
 }
 
 const SHOW_MS = 6000;

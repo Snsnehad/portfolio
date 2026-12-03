@@ -5,7 +5,7 @@
  */
 
 export type RoleId = 'yenta' | 'siara' | 'cvdragon' | 'za';
-export type ProjectId = 'medisuperbot' | 'ledgerface' | 'messaging';
+export type ProjectId = 'medisuperbot' | 'ledgerface';
 export type SkillId =
   | 'qdrant' | 'hybrid' | 'rag' | 'mcp'
   | 'fastapi' | 'node' | 'postgres' | 'mongo' | 'socket' | 'auth'
@@ -25,6 +25,8 @@ export interface Role {
   bullets: string[];
   /** Indexes into bullets shown by default on the experience page; the rest sit behind "More". */
   highlights?: number[];
+  /** Public sites for the work (shown on the experience page and the home page). */
+  links?: Link[];
 }
 
 /** One place a skill was used: a role or a project, with an optional note. */
@@ -98,4 +100,8 @@ export interface Profile {
   /** Listed on the resume without usage context: shown in the full index only */
   indexOnlySkills: string[];
   skillGroups: { label: string; items: string[] }[];
+  /** What clients can hire me for (home page). */
+  services: { id: string; title: string; body: string }[];
+  /** Résumé numbers only (home page). */
+  proof: { value: string; label: string; where: string }[];
 }

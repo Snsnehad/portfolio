@@ -71,7 +71,7 @@ export function Avatar({ className, crop = 'full', reactKey }: { className?: str
       className={`avatar ${className ?? ''}`}
       viewBox={VIEWBOX[crop]}
       role="img"
-      aria-label="Sneha's illustrated avatar: long navy hair fading to electric-blue tips, violet eyes, a high-collared charcoal coat, holding a glowing sphere"
+      aria-label="Sneha's illustrated avatar: long navy hair fading to coral tips, violet eyes, a high-collared charcoal coat, holding a glowing sphere"
     >
       <defs>
         <linearGradient id={u('hair')} x1="0" y1="46" x2="0" y2="600" gradientUnits="userSpaceOnUse">
@@ -79,11 +79,11 @@ export function Avatar({ className, crop = 'full', reactKey }: { className?: str
           <stop offset=".3" stopColor="#161c47" />
           <stop offset=".62" stopColor="#1c2563" />
           <stop offset=".8" stopColor="#2e44a8" />
-          <stop offset=".96" stopColor="#3DD9FF" />
+          <stop offset=".96" stopColor="#FF7A5C" />
         </linearGradient>
         <linearGradient id={u('tip')} x1="0" y1="380" x2="0" y2="600" gradientUnits="userSpaceOnUse">
-          <stop offset="0" stopColor="#3DD9FF" stopOpacity="0" />
-          <stop offset="1" stopColor="#B4F2FF" stopOpacity=".95" />
+          <stop offset="0" stopColor="#FF7A5C" stopOpacity="0" />
+          <stop offset="1" stopColor="#FFC4B5" stopOpacity=".95" />
         </linearGradient>
         <linearGradient id={u('coat')} x1="0" y1="330" x2="0" y2="600" gradientUnits="userSpaceOnUse">
           <stop offset="0" stopColor="#20253f" />
@@ -104,18 +104,18 @@ export function Avatar({ className, crop = 'full', reactKey }: { className?: str
         </linearGradient>
         <radialGradient id={u('orb')} cx=".38" cy=".36" r=".7">
           <stop offset="0" stopColor="#ffffff" />
-          <stop offset=".3" stopColor="#B9F5FF" />
-          <stop offset=".62" stopColor="#3DD9FF" />
-          <stop offset="1" stopColor="#6B4CFF" />
+          <stop offset=".3" stopColor="#FFC4B5" />
+          <stop offset=".62" stopColor="#FF7A5C" />
+          <stop offset="1" stopColor="#5FC9B0" />
         </radialGradient>
         <radialGradient id={u('glow')}>
-          <stop offset="0" stopColor="#3DD9FF" stopOpacity=".55" />
-          <stop offset=".5" stopColor="#6B4CFF" stopOpacity=".18" />
-          <stop offset="1" stopColor="#6B4CFF" stopOpacity="0" />
+          <stop offset="0" stopColor="#FF7A5C" stopOpacity=".55" />
+          <stop offset=".5" stopColor="#5FC9B0" stopOpacity=".18" />
+          <stop offset="1" stopColor="#5FC9B0" stopOpacity="0" />
         </radialGradient>
         <radialGradient id={u('under')} cx=".5" cy=".7" r=".6">
-          <stop offset="0" stopColor="#3DD9FF" stopOpacity=".32" />
-          <stop offset="1" stopColor="#3DD9FF" stopOpacity="0" />
+          <stop offset="0" stopColor="#FF7A5C" stopOpacity=".32" />
+          <stop offset="1" stopColor="#FF7A5C" stopOpacity="0" />
         </radialGradient>
       </defs>
 
@@ -127,7 +127,7 @@ export function Avatar({ className, crop = 'full', reactKey }: { className?: str
             fill={hair}
           />
           <path d="M120 160 C112 260 100 360 70 480 M136 210 C130 300 120 400 96 500 M284 160 C292 260 304 360 334 480 M268 210 C274 300 284 400 308 500" stroke="#4660d0" strokeOpacity=".32" strokeWidth="1.2" fill="none" />
-          <path d="M300 170 C306 260 320 380 360 500" stroke="#3DD9FF" strokeOpacity=".45" strokeWidth="1.2" fill="none" />
+          <path d="M300 170 C306 260 320 380 360 500" stroke="#FF7A5C" strokeOpacity=".45" strokeWidth="1.2" fill="none" />
         </g>
 
         {/* neck */}
@@ -139,17 +139,17 @@ export function Avatar({ className, crop = 'full', reactKey }: { className?: str
           <path d="M40 600 C50 470 104 380 178 342 L226 342 C300 380 354 470 364 600 Z" fill={`url(#${u('coat')})`} />
           <path d="M120 402 C140 382 160 368 178 360 M284 402 C264 382 244 368 226 360" stroke="#3a4066" strokeWidth="1.2" fill="none" />
           <path d="M150 520 C156 560 158 580 160 600 M254 520 C248 560 246 580 244 600 M202 380 L202 600" stroke="#2c3152" strokeWidth="1.2" fill="none" />
-          <path className="avatar-circuit" d="M108 478 L138 458 L138 426 L160 410 M296 478 L266 460 L266 430 L244 414 M138 458 L116 458 M202 440 L202 600" stroke="#3DD9FF" strokeWidth="1.1" fill="none" />
-          <circle cx="160" cy="410" r="2.2" fill="#3DD9FF" opacity=".8" />
-          <circle cx="244" cy="414" r="2.2" fill="#3DD9FF" opacity=".8" />
-          <circle cx="116" cy="458" r="2" fill="#3DD9FF" opacity=".6" />
+          <path className="avatar-circuit" d="M108 478 L138 458 L138 426 L160 410 M296 478 L266 460 L266 430 L244 414 M138 458 L116 458 M202 440 L202 600" stroke="#FF7A5C" strokeWidth="1.1" fill="none" />
+          <circle cx="160" cy="410" r="2.2" fill="#FF7A5C" opacity=".8" />
+          <circle cx="244" cy="414" r="2.2" fill="#FF7A5C" opacity=".8" />
+          <circle cx="116" cy="458" r="2" fill="#FF7A5C" opacity=".6" />
           {/* collar */}
-          <path d="M190 300 L202 376 L214 300 Z" fill="#6B4CFF" opacity=".6" />
+          <path d="M190 300 L202 376 L214 300 Z" fill="#5FC9B0" opacity=".6" />
           <path d="M156 298 C170 288 182 286 190 288 L200 382 L166 404 C158 372 154 330 156 298 Z" fill="#1f2340" />
           <path d="M248 298 C234 288 222 286 214 288 L204 382 L238 404 C246 372 250 330 248 298 Z" fill="#1f2340" />
-          <path d="M190 288 L200 382 M214 288 L204 382" stroke="#7FE3FF" strokeOpacity=".75" strokeWidth="1.1" />
-          <path d="M156 298 C154 330 158 372 166 404 M248 298 C250 330 246 372 238 404" stroke="#6B4CFF" strokeOpacity=".8" strokeWidth="1" fill="none" />
-          <path d="M166 316 L178 310 L184 362 M238 316 L226 310 L220 362" stroke="#3DD9FF" strokeOpacity=".35" strokeWidth="1" fill="none" />
+          <path d="M190 288 L200 382 M214 288 L204 382" stroke="#FFC4B5" strokeOpacity=".75" strokeWidth="1.1" />
+          <path d="M156 298 C154 330 158 372 166 404 M248 298 C250 330 246 372 238 404" stroke="#5FC9B0" strokeOpacity=".8" strokeWidth="1" fill="none" />
+          <path d="M166 316 L178 310 L184 362 M238 316 L226 310 L220 362" stroke="#FF7A5C" strokeOpacity=".35" strokeWidth="1" fill="none" />
         </g>
 
         {/* face */}
@@ -185,15 +185,15 @@ export function Avatar({ className, crop = 'full', reactKey }: { className?: str
         <g className="avatar-lock-r">
           <path d="M248 130 C264 230 272 340 298 470 L308 560 L292 532 L290 590 L276 540 C264 480 256 440 252 400 C244 320 242 240 238 170 Z" fill={hair} />
           <path d="M254 200 C260 280 268 360 286 460" stroke="#4660d0" strokeOpacity=".4" strokeWidth="1" fill="none" />
-          <path d="M262 180 C268 260 276 340 294 440" stroke="#3DD9FF" strokeOpacity=".4" strokeWidth="1" fill="none" />
+          <path d="M262 180 C268 260 276 340 294 440" stroke="#FF7A5C" strokeOpacity=".4" strokeWidth="1" fill="none" />
           <path className="avatar-tip avatar-tip--late" d="M298 470 L308 560 L292 532 L290 590 L276 540 C264 480 256 440 252 400 C264 430 280 452 298 470 Z" fill={`url(#${u('tip')})`} />
         </g>
 
         {/* arms holding the sphere */}
         <g className="avatar-arms">
-          <path d="M100 520 C120 470 150 440 176 414 L190 428 C168 452 140 486 126 532 Z" fill={`url(#${u('sleeve')})`} stroke="#6B4CFF" strokeOpacity=".35" strokeWidth="1" />
-          <path d="M300 520 C280 470 250 440 224 414 L210 428 C232 452 260 486 274 532 Z" fill={`url(#${u('sleeve')})`} stroke="#6B4CFF" strokeOpacity=".35" strokeWidth="1" />
-          <path d="M176 414 L190 428 L184 434 L170 420 Z M224 414 L210 428 L216 434 L230 420 Z" fill="#6B4CFF" opacity=".75" />
+          <path d="M100 520 C120 470 150 440 176 414 L190 428 C168 452 140 486 126 532 Z" fill={`url(#${u('sleeve')})`} stroke="#5FC9B0" strokeOpacity=".35" strokeWidth="1" />
+          <path d="M300 520 C280 470 250 440 224 414 L210 428 C232 452 260 486 274 532 Z" fill={`url(#${u('sleeve')})`} stroke="#5FC9B0" strokeOpacity=".35" strokeWidth="1" />
+          <path d="M176 414 L190 428 L184 434 L170 420 Z M224 414 L210 428 L216 434 L230 420 Z" fill="#5FC9B0" opacity=".75" />
           <path d="M182 420 C190 411 200 409 206 413 C204 424 196 430 186 430 Z" fill="#EFD9E0" />
           <path d="M218 420 C210 411 200 409 194 413 C196 424 204 430 214 430 Z" fill="#E8CFD8" />
         </g>
@@ -203,15 +203,15 @@ export function Avatar({ className, crop = 'full', reactKey }: { className?: str
         <g className="avatar-orb">
           <circle cx="200" cy="395" r="70" fill={`url(#${u('glow')})`} />
           <circle cx="200" cy="395" r="14" fill={`url(#${u('orb')})`} />
-          <circle cx="200" cy="395" r="20" fill="none" stroke="#B9F5FF" strokeOpacity=".35" strokeWidth=".8" />
+          <circle cx="200" cy="395" r="20" fill="none" stroke="#FFC4B5" strokeOpacity=".35" strokeWidth=".8" />
         </g>
 
         {/* ear cuff */}
-        <ellipse className="avatar-hud" cx="260" cy="172" rx="27" ry="7" transform="rotate(-14 260 172)" fill="none" stroke="#3DD9FF" strokeWidth="1.2" strokeDasharray="10 5" opacity=".85" />
+        <ellipse className="avatar-hud" cx="260" cy="172" rx="27" ry="7" transform="rotate(-14 260 172)" fill="none" stroke="#FF7A5C" strokeWidth="1.2" strokeDasharray="10 5" opacity=".85" />
         <circle cx="251" cy="178" r="2.6" fill="#FF6FAE" />
 
         {MOTES.map((m, i) => (
-          <circle key={i} className="avatar-mote" cx={m.x} cy={m.y} r={m.r} fill={i % 3 === 0 ? '#FFC2DC' : '#B9F5FF'} style={{ animationDelay: `${m.d}s` }} />
+          <circle key={i} className="avatar-mote" cx={m.x} cy={m.y} r={m.r} fill={i % 3 === 0 ? '#FFC2DC' : '#FFC4B5'} style={{ animationDelay: `${m.d}s` }} />
         ))}
       </g>
     </svg>

@@ -1,5 +1,6 @@
 import { Search, X } from 'lucide-react';
 import { useEffect, useId, useRef, useState } from 'react';
+import type { ItemId } from '../../content';
 import { useUi } from '../../state/ui';
 import { useLighting } from '../universe/useLighting';
 
@@ -10,8 +11,9 @@ const isMac =typeof navigator !== 'undefined' && /Mac|iPhone|iPad/.test(navigato
  * BM25 search over the portfolio. `pill` starts as a small "Search my work" button that
  * opens into the field (also on Ctrl/⌘ K or "/"); `compact` is the always-open phone version.
  */
-export function QueryBar({ compact = false, pill = false }: { compact?: boolean; pill?: boolean }) {
-  const { query, setQuery, select } = useUi();
+export function QueryBar({ compact = false, pill = false, onPick }: { compact?: boolean; pill?: boolean; onPick?: (id: ItemId) => void }) {
+  const { query, setQuery, select: selectItem } = useUi();
+  const select = onPick ?? selectItem;
   const { hits, querying } = useLighting();
   const id = useId();
   const input = useRef<HTMLInputElement>(null);
@@ -54,7 +56,7 @@ export function QueryBar({ compact = false, pill = false }: { compact?: boolean;
     <div className={`query ${compact ? 'query--compact' : ''} ${pill ? 'query--pill' : ''}`}>
       <label htmlFor={id} className={compact || pill ? 'sr-only' : 'kicker query-label'}>Search my work</label>
       <div className="query-box">
-        <Search size={17} strokeWidth={1.6} aria-hidden="true" color="#E8A33D" />
+        <Search size={17} strokeWidth={1.6} aria-hidden="true" color="#FF7A5C" />
         <input
           ref={input}
           id={id}
